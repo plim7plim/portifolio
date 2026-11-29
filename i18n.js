@@ -237,7 +237,7 @@ const textos = {
     "audit.credentialProof":
       "Comprovante ainda não disponibilizado neste portfólio.",
     "audit.credentialDone": "Certificação concluída",
-    "audit.otherProjects": "Explorar os outros 14 projetos",
+    "audit.otherProjects": "Explorar os outros 16 projetos",
     "update.2":
       "Projetos selecionados com contexto, decisões técnicas e links para demonstração ou código. Outros trabalhos estão disponíveis ao final da seleção.",
     "audit.open.metasDiarias": "Abrir Metas",
@@ -331,6 +331,14 @@ const textos = {
     "dioCyber.groupAI": "IA e agentes · 7",
   },
   fr: {
+    "maintenance.sourcePreview": "Code source public · aperçu du code, pas d’une application",
+    "maintenance.accounting-agent.title": "Accounting Agent",
+    "maintenance.accounting-agent.kind": "Exercice guidé · I2A2 Brasil",
+    "maintenance.accounting-agent.desc": "Prototype pédagogique en Python, basé sur le modèle du I2A2 Brasil, pour classer des écritures fictives avec un LLM. Comprend une CLI, la validation des catégories et des tests avec réponses simulées ; l’exécution avec un modèle réel reste à effectuer.",
+    "maintenance.desafio-dio-guardduty.title": "Investigation des alertes GuardDuty",
+    "maintenance.desafio-dio-guardduty.kind": "Défi pédagogique · DIO",
+    "maintenance.desafio-dio-guardduty.desc": "Prompt d’investigation pour un scénario fictif d’alerte SSH dans Amazon GuardDuty. Structure les hypothèses, les preuves, les mesures de confinement réversibles et les points à confirmer, avec des exercices sur table documentés. Il ne s’agit pas d’une intervention sur un incident réel.",
+
     "maintenance.blu.kind": "Tableau de bord web · Code public",
     "maintenance.blu.title": "Tableau de bord BLU",
     "maintenance.blu.desc": "Tableau de bord avec carte des propositions par État brésilien, filtres par statut et suivi des objectifs. Interface JavaScript et serveur Node.js avec stockage SQLite.",
@@ -543,7 +551,7 @@ const textos = {
     "audit.credentialProof":
       "Justificatif non encore publié dans ce portfolio.",
     "audit.credentialDone": "Certification obtenue",
-    "audit.otherProjects": "Explorer les 14 autres projets",
+    "audit.otherProjects": "Explorer les 16 autres projets",
     "audit.open.metasDiarias": "Ouvrir Metas",
     "audit.preview.metasDiarias": "Aperçu de l’interface de Metas",
     "audit.open.botIA": "Ouvrir Bot IA",
