@@ -10,6 +10,7 @@ const STORAGE_KEY = "idioma";
 
 const textos = {
   pt: {
+    "project.closeDetails": "Fechar detalhes",
     "lab.title": "Laboratório de cibersegurança · DIO",
     "lab.desc":
       "Desafio guiado da DIO em laboratório local isolado: identificação de serviços, testes de credenciais com Medusa e enumeração SMB em uma VM Metasploitable 2. O relatório distingue os resultados confirmados dos testes HTTP inconclusivos.",
@@ -237,7 +238,7 @@ const textos = {
     "audit.credentialProof":
       "Comprovante ainda não disponibilizado neste portfólio.",
     "audit.credentialDone": "Certificação concluída",
-    "audit.otherProjects": "Explorar os outros 17 projetos",
+    "audit.otherProjects": "Explorar os outros 16 projetos",
     "update.2":
       "Projetos selecionados com contexto, decisões técnicas e links para demonstração ou código. Outros trabalhos estão disponíveis ao final da seleção.",
     "audit.open.metasDiarias": "Abrir Metas",
@@ -331,6 +332,20 @@ const textos = {
     "dioCyber.groupAI": "IA e agentes · 7",
   },
   fr: {
+    "projects.codeHeading": "Code, API et études",
+    "project.closeDetails": "Fermer les détails",
+    "maintenance.arquivo7.title": "Mystère de l’UEG · Arquivo 7",
+    "arquivo7.case.context.label": "Pour l’accueil des nouveaux étudiants",
+    "arquivo7.case.context.body": "Une enquête fictive créée pour l’accueil des nouveaux étudiants de l’UEG à Itaberaí. Le joueur suit une histoire en sept dossiers, cherche des indices et progresse entre énigmes, lettres et archives.",
+    "arquivo7.case.flow.label": "Expérience implémentée",
+    "arquivo7.case.flow.body": "Entrée par pseudonyme, envoi des réponses, reprise de la progression, classement public et déblocage progressif de lettres et de documents. Des compteurs et des indices accompagnent l’enquête, avec un mini-lecteur musical.",
+    "arquivo7.case.architecture.label": "Architecture",
+    "arquivo7.case.architecture.body": "Pages statiques en HTML et CSS, avec des modules JavaScript distincts pour les énigmes, les lettres, les archives, la musique et les fonctions partagées. Hébergement sur Vercel, sans framework d’interface.",
+    "arquivo7.case.data.label": "Validation et persistance",
+    "arquivo7.case.data.body": "Le frontend appelle des fonctions RPC de Supabase pour valider les réponses, enregistrer la progression et gérer les délais et pénalités. Les migrations SQL versionnent la structure et les règles ; les fichiers privés contenant les réponses et les lettres restent hors de Git.",
+    "arquivo7.case.verification.label": "Comment explorer",
+    "arquivo7.case.verification.body": "Ouvrez le site pour découvrir sa présentation. Dans le dépôt, consultez desafios.js, comum.js, cartas.js et supabase/migrations. Le récit est fictif et ne représente ni des faits réels ni des organismes officiels de l’université.",
+
     "maintenance.arquivo7.preview": "Accueil d’Arquivo 7, avec une esthétique de terminal et la présentation de l’enquête fictive.",
     "maintenance.arquivo7.kind": "Jeu web · Enquête fictive",
     "maintenance.arquivo7.desc": "Jeu d’enquête numérique pour l’accueil des nouveaux étudiants de l’UEG à Itaberaí. Réunit sept énigmes, des lettres, des archives et un classement de progression, avec validation des réponses dans Supabase. Interface HTML, CSS et JavaScript, publiée sur Vercel.",
@@ -554,7 +569,7 @@ const textos = {
     "audit.credentialProof":
       "Justificatif non encore publié dans ce portfolio.",
     "audit.credentialDone": "Certification obtenue",
-    "audit.otherProjects": "Explorer les 17 autres projets",
+    "audit.otherProjects": "Explorer les 16 autres projets",
     "audit.open.metasDiarias": "Ouvrir Metas",
     "audit.preview.metasDiarias": "Aperçu de l’interface de Metas",
     "audit.open.botIA": "Ouvrir Bot IA",

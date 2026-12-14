@@ -36,7 +36,7 @@
 
     <title>Plínio Peixoto | Desenvolvedor Full Stack Júnior</title>
 
-    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="style.css?v=20261214-equal-previews" />
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -494,6 +494,38 @@
           </a>
         </nav>
         <div class="projects-grid featured-projects">
+            <article class="project-card" id="project-arquivo7">
+              <a class="project-preview" href="https://misteriodaueg.vercel.app/" target="_blank" rel="noopener noreferrer">
+                <div class="browser-bar" aria-hidden="true"><i></i><i></i><i></i><span>misteriodaueg.vercel.app</span></div>
+                <div class="project-screen"><img src="assets/projects/arquivo7-ueg.webp" alt="Tela inicial do Arquivo 7, com estética de terminal e apresentação da investigação fictícia." data-i18n-alt="maintenance.arquivo7.preview" width="1365" height="900" loading="lazy" decoding="async" /></div>
+              </a>
+              <div class="project-info">
+                <p class="project-kind" data-i18n="maintenance.arquivo7.kind">Jogo web · Investigação fictícia</p>
+                <h3 data-i18n="maintenance.arquivo7.title">Mistério da UEG · Arquivo 7</h3>
+                <p data-i18n="maintenance.arquivo7.desc">Jogo de investigação digital para a recepção de calouros da UEG em Itaberaí. Reúne sete enigmas, cartas, acervos e placar de progresso, com validação das respostas no Supabase. Interface em HTML, CSS e JavaScript, publicada na Vercel.</p>
+                <div class="techs"><span>HTML &amp; CSS</span><span>JavaScript</span><span>Supabase</span></div>
+
+                <div class="project-actions">
+                  <a class="project-live" href="https://misteriodaueg.vercel.app/" target="_blank" rel="noopener noreferrer"><span data-i18n="design.live">Ver projeto</span> <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
+                  <a class="project-link" href="https://github.com/plim7plim/misterioDaUEG" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-github" aria-hidden="true"></i> <span data-i18n="update.repository">Ver repositório</span></a>
+                </div>
+              </div>
+              <details class="case-study">
+                  <summary data-i18n="audit.case">Entenda a implementação</summary>
+                  <dl>
+                    <dt data-i18n="arquivo7.case.context.label">Para a semana dos calouros</dt>
+                    <dd data-i18n="arquivo7.case.context.body">Uma investigação fictícia criada para a recepção de calouros da UEG em Itaberaí. O jogador acompanha uma história em sete arquivos, procura pistas e avança entre enigmas, cartas e acervos.</dd>
+                    <dt data-i18n="arquivo7.case.flow.label">Experiência implementada</dt>
+                    <dd data-i18n="arquivo7.case.flow.body">Entrada por apelido, envio de respostas, recuperação do progresso, placar público e liberação gradual de cartas e materiais. Contadores e dicas acompanham a investigação, com trilha sonora em um miniplayer.</dd>
+                    <dt data-i18n="arquivo7.case.architecture.label">Como foi construído</dt>
+                    <dd data-i18n="arquivo7.case.architecture.body">Páginas estáticas em HTML e CSS, com JavaScript separado para os enigmas, cartas, acervos, música e recursos compartilhados. A hospedagem é feita na Vercel, sem exigir um framework de interface.</dd>
+                    <dt data-i18n="arquivo7.case.data.label">Validação e persistência</dt>
+                    <dd data-i18n="arquivo7.case.data.body">O frontend consulta funções RPC do Supabase para validar respostas, registrar progresso e controlar intervalos e penalidades. As migrações SQL versionam a estrutura e as regras; os arquivos privados com respostas e cartas ficam fora do Git.</dd>
+                    <dt data-i18n="arquivo7.case.verification.label">Como explorar</dt>
+                    <dd data-i18n="arquivo7.case.verification.body">Abra o site para conhecer a apresentação. No repositório, consulte desafios.js, comum.js, cartas.js e supabase/migrations. A narrativa é fictícia; o projeto não representa fatos ou órgãos oficiais da universidade.</dd>
+                  </dl>
+                </details>
+            </article>
           <article class="project-card" id="project-appUEG">
             <a
               class="project-preview"
@@ -546,7 +578,33 @@
                 <span data-i18n="tech.vercel">Hospedagem no Vercel</span>
               </div>
 
-              <details class="case-study">
+
+              <div class="project-actions">
+                <a
+                  class="project-live"
+                  href="https://app-ueg.vercel.app/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  ><span data-i18n="design.live">Ver projeto</span
+                  ><i
+                    class="fa-solid fa-arrow-up-right-from-square"
+                    aria-hidden="true"
+                  ></i></a
+                ><a
+                  class="project-link"
+                  href="https://github.com/plim7plim/appUEG"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  ><i class="fa-brands fa-github" aria-hidden="true"></i>
+                  <span data-i18n="update.repository">Ver repositório</span>
+                  <i
+                    class="fa-solid fa-arrow-up-right-from-square"
+                    aria-hidden="true"
+                  ></i
+                ></a>
+              </div>
+            </div>
+                        <details class="case-study">
                 <summary data-i18n="audit.case">
                   Entenda a implementação
                 </summary>
@@ -587,32 +645,7 @@
                   >Examinar código e documentação</a
                 >
               </details>
-              <div class="project-actions">
-                <a
-                  class="project-live"
-                  href="https://app-ueg.vercel.app/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  ><span data-i18n="design.live">Ver projeto</span
-                  ><i
-                    class="fa-solid fa-arrow-up-right-from-square"
-                    aria-hidden="true"
-                  ></i></a
-                ><a
-                  class="project-link"
-                  href="https://github.com/plim7plim/appUEG"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  ><i class="fa-brands fa-github" aria-hidden="true"></i>
-                  <span data-i18n="update.repository">Ver repositório</span>
-                  <i
-                    class="fa-solid fa-arrow-up-right-from-square"
-                    aria-hidden="true"
-                  ></i
-                ></a>
-              </div>
-            </div>
-          </article>
+            </article>
           <article class="project-card" id="project-soumaisblu-cadastro">
             <a
               class="project-preview"
@@ -659,7 +692,22 @@
                 ><span data-i18n="lpBlu.form">Formulário de parceiros</span
                 ><span data-i18n="lpBlu.responsive">Design responsivo</span>
               </div>
-              <details class="case-study">
+
+              <div class="project-actions">
+                <a
+                  class="project-live"
+                  href="https://soumaisblu.com.br/cadastro"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  ><span data-i18n="design.live">Ver projeto</span
+                  ><i
+                    class="fa-solid fa-arrow-up-right-from-square"
+                    aria-hidden="true"
+                  ></i
+                ></a>
+              </div>
+            </div>
+                        <details class="case-study">
                 <summary data-i18n="audit.case">
                   Entenda a implementação
                 </summary>
@@ -692,481 +740,9 @@
                   >Explorar página publicada</a
                 >
               </details>
-              <div class="project-actions">
-                <a
-                  class="project-live"
-                  href="https://soumaisblu.com.br/cadastro"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  ><span data-i18n="design.live">Ver projeto</span
-                  ><i
-                    class="fa-solid fa-arrow-up-right-from-square"
-                    aria-hidden="true"
-                  ></i
-                ></a>
-              </div>
-            </div>
-          </article>
-          <article class="project-card" id="project-lpPulse">
-            <a
-              class="project-preview"
-              href="https://github.com/plim7plim/lpPulse"
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="Abrir Pulse"
-              data-i18n-aria="audit.open.lpPulse"
-            >
-              <div class="browser-bar" aria-hidden="true">
-                <i></i><i></i><i></i><span>github.com / lpPulse</span>
-              </div>
-              <div class="project-screen">
-                <img
-                  src="assets/projects/pulse.webp"
-                  alt="Prévia da interface de Pulse"
-                  data-i18n-alt="audit.preview.lpPulse"
-                  width="1365"
-                  height="900"
-                  loading="lazy"
-                  decoding="async"
-                />
-              </div>
-            </a>
-            <p class="preview-caption" data-i18n="preview.caption.lpPulse">
-              Prévia da landing page · painel documentado no código
-            </p>
-            <div class="project-info">
-              <span class="project-kind" data-i18n="audit.badge.pulse"
-                >Aplicação web · Painel e API</span
-              >
-              <h3>
-                <a
-                  href="https://github.com/plim7plim/lpPulse"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  >Pulse</a
-                >
-              </h3>
-              <p data-i18n="update.8">
-                Landing page e painel com API PHP/MySQL para clientes, contatos
-                e campanhas SMS. Inclui importação CSV/XLSX e administração.
-              </p>
-              <div class="techs">
-                <span>HTML & CSS</span><span>JavaScript</span
-                ><span>PHP & MySQL</span>
-              </div>
-
-              <details class="case-study">
-                <summary data-i18n="audit.case">
-                  Entenda a implementação
-                </summary>
-                <dl>
-                  <dt data-i18n="case.lpPulse.0.label">Problema</dt>
-                  <dd data-i18n="case.lpPulse.0.body">
-                    Reunir acesso de clientes, contatos, solicitações e
-                    campanhas SMS por empresa.
-                  </dd>
-                  <dt data-i18n="case.lpPulse.1.label">Escopo implementado</dt>
-                  <dd data-i18n="case.lpPulse.1.body">
-                    Landing page, painel de clientes e administração; API
-                    PHP/MySQL, importação CSV/XLSX e integração SMS com a
-                    chipeira.
-                  </dd>
-                  <dt data-i18n="case.lpPulse.2.label">Decisão técnica</dt>
-                  <dd data-i18n="case.lpPulse.2.body">
-                    A API deriva a empresa da sessão e guarda a chave da
-                    integração no servidor. Mutações autenticadas exigem token
-                    CSRF.
-                  </dd>
-                  <dt data-i18n="case.lpPulse.3.label">Como verificar</dt>
-                  <dd data-i18n="case.lpPulse.3.body">
-                    Examine backend/src/PanelApi.php, backend/src/SmsBilling.php
-                    e backend/tests. O teste de importação cobre normalização,
-                    duplicados e arquivos CSV/XLSX.
-                  </dd>
-                  <dt data-i18n="case.lpPulse.4.label">Limitações</dt>
-                  <dd data-i18n="case.lpPulse.4.body">
-                    A execução completa exige PHP e MySQL configurados. As
-                    integrações de SMS e pagamentos dependem de configuração
-                    própria e dos respectivos provedores.
-                  </dd>
-                </dl>
-                <a
-                  href="https://github.com/plim7plim/lpPulse/tree/main/backend/tests"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  data-i18n="audit.codeEvidence"
-                  >Examinar código e documentação</a
-                >
-              </details>
-              <div class="project-actions">
-                <a
-                  class="project-link"
-                  href="https://github.com/plim7plim/lpPulse"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  ><i class="fa-brands fa-github" aria-hidden="true"></i>
-                  <span data-i18n="update.repository">Ver repositório</span>
-                  <i
-                    class="fa-solid fa-arrow-up-right-from-square"
-                    aria-hidden="true"
-                  ></i
-                ></a>
-              </div>
-            </div>
-          </article>
-        </div>
-        <details class="other-projects">
-          <summary data-i18n="audit.otherProjects">
-            Explorar os outros 17 projetos
-          </summary>
-          <div class="projects-grid">
-            <article class="project-card" id="project-whoiswho">
-              <a
-                class="project-preview"
-                href="https://github.com/plim7plim/whoiswho"
-                target="_blank"
-                rel="noopener noreferrer"
-                ><div class="browser-bar" aria-hidden="true">
-                  <i></i><i></i><i></i><span>github.com / whoiswho</span>
-                </div>
-                <div class="project-screen">
-                  <img
-                    src="assets/projects/whoiswho.webp"
-                    width="1365"
-                    height="900"
-                    alt="Interface real do Who’s Who em modo local, sem participantes"
-                    data-i18n-alt="recent.whoiswho.preview"
-                    loading="lazy"
-                    decoding="async"
-                  /></div
-              ></a>
-              <p class="preview-caption" data-i18n="recent.whoiswho.caption">
-                Prévia real do modo local, sem perfis ou votos.
-              </p>
-              <div class="project-info">
-                <span class="project-kind" data-i18n="recent.whoiswho.kind"
-                  >React · TypeScript · Supabase</span
-                >
-                <h3>Who’s Who?</h3>
-                <p data-i18n="recent.whoiswho.desc">
-                  Feed de enquetes sociais com perfis, confirmação de voto, Top 3
-                  e destaques da rodada. Inclui visualização compacta para
-                  compartilhar resultados.
-                </p>
-                <div class="techs">
-                  <span>React</span><span>TypeScript</span><span>Supabase</span
-                  ><span>Tailwind CSS</span>
-                </div>
-                <details class="case-study">
-                  <summary data-i18n="audit.case">
-                    Entenda a implementação
-                  </summary>
-                  <dl>
-                    <dt data-i18n="recent.whoiswho.label0">Problema</dt>
-                    <dd data-i18n="recent.whoiswho.body0">
-                      Criar um espaço de perguntas e votação entre participantes,
-                      com resultados fáceis de acompanhar.
-                    </dd>
-                    <dt data-i18n="recent.whoiswho.label1">Implementação</dt>
-                    <dd data-i18n="recent.whoiswho.body1">
-                      Interface em React e TypeScript com Supabase para perfis,
-                      fotos, votos e atualizações Realtime. O schema aplica voto
-                      único por identidade, impede votar em si mesmo e define
-                      políticas RLS.
-                    </dd>
-                    <dt data-i18n="recent.whoiswho.label2">Como verificar</dt>
-                    <dd data-i18n="recent.whoiswho.body2">
-                      TypeScript, build e 15 testes locais passaram nesta revisão.
-                      A captura usa o modo local, sem dados de participantes; esse
-                      modo não compartilha votos entre dispositivos. O README
-                      explica a configuração do Supabase e os limites da
-                      identidade anônima.
-                    </dd>
-                  </dl>
-                </details>
-                <div class="project-actions">
-                  <a
-                    class="project-link"
-                    href="https://github.com/plim7plim/whoiswho"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    ><i class="fa-brands fa-github" aria-hidden="true"></i
-                    ><span data-i18n="update.repository">Ver repositório</span
-                    ><i
-                      class="fa-solid fa-arrow-up-right-from-square"
-                      aria-hidden="true"
-                    ></i
-                  ></a>
-                </div>
-              </div>
-            </article>
-            <article class="project-card" id="project-desafio-medusa-kali">
-              <a
-                class="project-preview"
-                href="https://github.com/plim7plim/desafio-medusa-kali"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <div class="browser-bar" aria-hidden="true">
-                  <i></i><i></i><i></i
-                  ><span>github.com / desafio-medusa-kali</span>
-                </div>
-                <div class="project-screen">
-                  <img
-                    src="assets/projects/dio-medusa-smb.webp"
-                    width="1365"
-                    height="692"
-                    alt="Captura real da listagem de compartilhamentos SMB no Kali Linux."
-                    data-i18n-alt="lab.preview"
-                    loading="lazy"
-                    decoding="async"
-                  /></div
-              ></a>
-              <div class="project-info">
-                <span class="project-kind" data-i18n="lab.kind"
-                  >Estudo guiado · DIO</span
-                >
-                <h3 data-i18n="lab.title">
-                  Laboratório de cibersegurança · DIO
-                </h3>
-                <p data-i18n="lab.desc">
-                  Desafio guiado da DIO em laboratório local isolado:
-                  identificação de serviços, testes de credenciais com Medusa e
-                  enumeração SMB em uma VM Metasploitable 2. O relatório
-                  distingue os resultados confirmados dos testes HTTP
-                  inconclusivos.
-                </p>
-                <div class="techs">
-                  <span>Kali Linux</span><span>Medusa</span><span>Nmap</span
-                  ><span>SMB</span>
-                </div>
-                <div class="project-actions">
-                  <a
-                    class="project-link"
-                    href="https://github.com/plim7plim/desafio-medusa-kali"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    ><i class="fa-brands fa-github" aria-hidden="true"></i
-                    ><span data-i18n="update.repository"
-                      >Ver repositório</span
-                    ></a
-                  >
-                </div>
-              </div>
-            </article>
-            <article class="project-card" id="project-grafnaLoki">
-              <a
-                class="project-preview"
-                href="https://github.com/plim7plim/grafnaLoki"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="Abrir Observabilidade com Java"
-                data-i18n-aria="audit.open.grafnaLoki"
-              >
-                <div class="browser-bar" aria-hidden="true">
-                  <i></i><i></i><i></i><span>github.com / grafnaLoki</span>
-                </div>
-                <div class="project-screen">
-                  <img
-                    src="assets/projects/preview-grafnaLoki.webp"
-                    alt="Código-fonte real do controller da API Java."
-                    data-i18n-alt="photos.grafnaLoki"
-                    width="1365"
-                    height="900"
-                    loading="lazy"
-                    decoding="async"
-                  />
-                </div>
-              </a>
-              <p class="preview-caption" data-i18n="photos.grafnaLoki">
-                Código-fonte real do controller da API Java.
-              </p>
-              <div class="project-info">
-                <span class="project-kind" data-i18n="audit.badge.java"
-                  >Estudo de backend</span
-                >
-                <h3>
-                  <a
-                    data-i18n="update.7"
-                    href="https://github.com/plim7plim/grafnaLoki"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    >Observabilidade com Java</a
-                  >
-                </h3>
-                <p data-i18n="update.12">
-                  Projeto de estudo de uma API de cursos com Spring Boot, logs
-                  estruturados para Loki e métricas com Actuator e Prometheus.
-                </p>
-                <div class="techs">
-                  <span>Java & Spring Boot</span><span>Loki & Prometheus</span
-                  ><span>Docker</span>
-                </div>
-
-                <details class="case-study">
-                  <summary data-i18n="audit.case">
-                    Entenda a implementação
-                  </summary>
-                  <dl>
-                    <dt data-i18n="case.grafnaLoki.0.label">Problema</dt>
-                    <dd data-i18n="case.grafnaLoki.0.body">
-                      Investigar o comportamento de uma API de cursos por meio
-                      de logs e métricas.
-                    </dd>
-                    <dt data-i18n="case.grafnaLoki.1.label">
-                      Escopo implementado
-                    </dt>
-                    <dd data-i18n="case.grafnaLoki.1.body">
-                      Projeto de estudo com Spring Boot, camadas
-                      controller/service/repository, tratamento de erros e
-                      dependências de Actuator e Prometheus.
-                    </dd>
-                    <dt data-i18n="case.grafnaLoki.2.label">Decisão técnica</dt>
-                    <dd data-i18n="case.grafnaLoki.2.body">
-                      Logback separa saída JSON no console e envio ao Loki, com
-                      rótulos de aplicação, host e nível para organizar os
-                      registros.
-                    </dd>
-                    <dt data-i18n="case.grafnaLoki.3.label">Como verificar</dt>
-                    <dd data-i18n="case.grafnaLoki.3.body">
-                      Consulte pom.xml, src/main/resources/logback.xml e
-                      CursoController.java. O arquivo de teste existente
-                      verifica o carregamento do contexto.
-                    </dd>
-                    <dt data-i18n="case.grafnaLoki.4.label">Limitações</dt>
-                    <dd data-i18n="case.grafnaLoki.4.body">
-                      Projeto de estudo sem demonstração pública. PostgreSQL e
-                      Loki exigem ambiente configurado; o teste de contexto não
-                      cobre todos os endpoints.
-                    </dd>
-                  </dl>
-                  <a
-                    href="https://github.com/plim7plim/grafnaLoki/blob/main/src/main/resources/logback.xml"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    data-i18n="audit.codeEvidence"
-                    >Examinar código e documentação</a
-                  >
-                </details>
-                <div class="project-actions">
-                  <a
-                    class="project-link"
-                    href="https://github.com/plim7plim/grafnaLoki"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    ><i class="fa-brands fa-github" aria-hidden="true"></i>
-                    <span data-i18n="update.repository">Ver repositório</span>
-                    <i
-                      class="fa-solid fa-arrow-up-right-from-square"
-                      aria-hidden="true"
-                    ></i
-                  ></a>
-                </div>
-              </div>
             </article>
 
-            <article class="project-card" id="project-projeto_go_alura">
-              <a
-                class="project-preview"
-                href="https://github.com/plim7plim/projeto_go_alura"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="Abrir API de alunos em Go"
-                data-i18n-aria="audit.open.projeto_go_alura"
-              >
-                <div class="browser-bar" aria-hidden="true">
-                  <i></i><i></i><i></i
-                  ><span>github.com / projeto_go_alura</span>
-                </div>
-                <div class="project-screen">
-                  <img
-                    src="assets/projects/preview-projeto_go_alura.webp"
-                    alt="Código-fonte real das rotas da API em Go."
-                    data-i18n-alt="photos.projeto_go_alura"
-                    width="1365"
-                    height="900"
-                    loading="lazy"
-                    decoding="async"
-                  />
-                </div>
-              </a>
-              <p class="preview-caption" data-i18n="photos.projeto_go_alura">
-                Código-fonte real das rotas da API em Go.
-              </p>
-              <div class="project-info">
-                <span class="project-kind" data-i18n="audit.badge.go"
-                  >Estudo guiado · Alura</span
-                >
-                <h3>
-                  <a
-                    data-i18n="update.6"
-                    href="https://github.com/plim7plim/projeto_go_alura"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    >API de alunos em Go</a
-                  >
-                </h3>
-                <p data-i18n="update.11">
-                  Projeto de estudo da Alura com API em Go, framework Gin,
-                  persistência com GORM e PostgreSQL, testes e workflow no
-                  GitHub Actions.
-                </p>
-                <div class="techs">
-                  <span>Go & Gin</span><span>PostgreSQL</span
-                  ><span>GitHub Actions</span>
-                </div>
-
-                <details class="case-study">
-                  <summary data-i18n="audit.case">
-                    Entenda a implementação
-                  </summary>
-                  <dl>
-                    <dt class="" data-i18n="audit.go.0.label">Problema</dt>
-                    <dd class="" data-i18n="audit.go.0.body">
-                      Praticar uma API de cadastro e consulta de alunos com
-                      persistência e testes de rotas.
-                    </dd>
-                    <dt class="" data-i18n="audit.go.1.label">Implementação</dt>
-                    <dd class="" data-i18n="audit.go.1.body">
-                      Gin organiza as rotas HTTP e GORM conecta os modelos ao
-                      PostgreSQL. O código inclui operações de consulta, edição
-                      e exclusão.
-                    </dd>
-                    <dt class="" data-i18n="audit.go.2.label">
-                      Como verificar
-                    </dt>
-                    <dd class="" data-i18n="audit.go.2.body">
-                      main_test.go contém testes de handlers com httptest e
-                      testify. O workflow go.yml configura PostgreSQL e executa
-                      os testes no GitHub Actions; o resultado da execução deve
-                      ser consultado no repositório.
-                    </dd>
-                  </dl>
-                  <a
-                    href="https://github.com/plim7plim/projeto_go_alura/blob/main/main_test.go"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    data-i18n="audit.codeEvidence"
-                    >Examinar código e documentação</a
-                  >
-                </details>
-                <div class="project-actions">
-                  <a
-                    class="project-link"
-                    href="https://github.com/plim7plim/projeto_go_alura"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    ><i class="fa-brands fa-github" aria-hidden="true"></i>
-                    <span data-i18n="update.repository">Ver repositório</span>
-                    <i
-                      class="fa-solid fa-arrow-up-right-from-square"
-                      aria-hidden="true"
-                    ></i
-                  ></a>
-                </div>
-              </div>
-            </article>
-            <article class="project-card" id="project-lpTim">
+        <article class="project-card" id="project-lpTim">
               <a
                 class="project-preview"
                 href="https://lptim.vercel.app"
@@ -1235,6 +811,256 @@
                 </div>
               </div>
             </article>
+        </div>
+        <details class="other-projects">
+          <summary data-i18n="audit.otherProjects">
+            Explorar os outros 16 projetos
+          </summary>
+          <div class="projects-grid">
+          <article class="project-card" id="project-lpPulse">
+            <a
+              class="project-preview"
+              href="https://github.com/plim7plim/lpPulse"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Abrir Pulse"
+              data-i18n-aria="audit.open.lpPulse"
+            >
+              <div class="browser-bar" aria-hidden="true">
+                <i></i><i></i><i></i><span>github.com / lpPulse</span>
+              </div>
+              <div class="project-screen">
+                <img
+                  src="assets/projects/pulse.webp"
+                  alt="Prévia da interface de Pulse"
+                  data-i18n-alt="audit.preview.lpPulse"
+                  width="1365"
+                  height="900"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </div>
+            </a>
+            <p class="preview-caption" data-i18n="preview.caption.lpPulse">
+              Prévia da landing page · painel documentado no código
+            </p>
+            <div class="project-info">
+              <span class="project-kind" data-i18n="audit.badge.pulse"
+                >Aplicação web · Painel e API</span
+              >
+              <h3>
+                <a
+                  href="https://github.com/plim7plim/lpPulse"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >Pulse</a
+                >
+              </h3>
+              <p data-i18n="update.8">
+                Landing page e painel com API PHP/MySQL para clientes, contatos
+                e campanhas SMS. Inclui importação CSV/XLSX e administração.
+              </p>
+              <div class="techs">
+                <span>HTML & CSS</span><span>JavaScript</span
+                ><span>PHP & MySQL</span>
+              </div>
+
+
+              <div class="project-actions">
+                <a
+                  class="project-link"
+                  href="https://github.com/plim7plim/lpPulse"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  ><i class="fa-brands fa-github" aria-hidden="true"></i>
+                  <span data-i18n="update.repository">Ver repositório</span>
+                  <i
+                    class="fa-solid fa-arrow-up-right-from-square"
+                    aria-hidden="true"
+                  ></i
+                ></a>
+              </div>
+            </div>
+                        <details class="case-study">
+                <summary data-i18n="audit.case">
+                  Entenda a implementação
+                </summary>
+                <dl>
+                  <dt data-i18n="case.lpPulse.0.label">Problema</dt>
+                  <dd data-i18n="case.lpPulse.0.body">
+                    Reunir acesso de clientes, contatos, solicitações e
+                    campanhas SMS por empresa.
+                  </dd>
+                  <dt data-i18n="case.lpPulse.1.label">Escopo implementado</dt>
+                  <dd data-i18n="case.lpPulse.1.body">
+                    Landing page, painel de clientes e administração; API
+                    PHP/MySQL, importação CSV/XLSX e integração SMS com a
+                    chipeira.
+                  </dd>
+                  <dt data-i18n="case.lpPulse.2.label">Decisão técnica</dt>
+                  <dd data-i18n="case.lpPulse.2.body">
+                    A API deriva a empresa da sessão e guarda a chave da
+                    integração no servidor. Mutações autenticadas exigem token
+                    CSRF.
+                  </dd>
+                  <dt data-i18n="case.lpPulse.3.label">Como verificar</dt>
+                  <dd data-i18n="case.lpPulse.3.body">
+                    Examine backend/src/PanelApi.php, backend/src/SmsBilling.php
+                    e backend/tests. O teste de importação cobre normalização,
+                    duplicados e arquivos CSV/XLSX.
+                  </dd>
+                  <dt data-i18n="case.lpPulse.4.label">Limitações</dt>
+                  <dd data-i18n="case.lpPulse.4.body">
+                    A execução completa exige PHP e MySQL configurados. As
+                    integrações de SMS e pagamentos dependem de configuração
+                    própria e dos respectivos provedores.
+                  </dd>
+                </dl>
+                <a
+                  href="https://github.com/plim7plim/lpPulse/tree/main/backend/tests"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  data-i18n="audit.codeEvidence"
+                  >Examinar código e documentação</a
+                >
+              </details>
+            </article>
+            <article class="project-card" id="project-whoiswho">
+              <a
+                class="project-preview"
+                href="https://github.com/plim7plim/whoiswho"
+                target="_blank"
+                rel="noopener noreferrer"
+                ><div class="browser-bar" aria-hidden="true">
+                  <i></i><i></i><i></i><span>github.com / whoiswho</span>
+                </div>
+                <div class="project-screen">
+                  <img
+                    src="assets/projects/whoiswho.webp"
+                    width="1365"
+                    height="900"
+                    alt="Interface real do Who’s Who em modo local, sem participantes"
+                    data-i18n-alt="recent.whoiswho.preview"
+                    loading="lazy"
+                    decoding="async"
+                  /></div
+              ></a>
+              <p class="preview-caption" data-i18n="recent.whoiswho.caption">
+                Prévia real do modo local, sem perfis ou votos.
+              </p>
+              <div class="project-info">
+                <span class="project-kind" data-i18n="recent.whoiswho.kind"
+                  >React · TypeScript · Supabase</span
+                >
+                <h3>Who’s Who?</h3>
+                <p data-i18n="recent.whoiswho.desc">
+                  Feed de enquetes sociais com perfis, confirmação de voto, Top 3
+                  e destaques da rodada. Inclui visualização compacta para
+                  compartilhar resultados.
+                </p>
+                <div class="techs">
+                  <span>React</span><span>TypeScript</span><span>Supabase</span
+                  ><span>Tailwind CSS</span>
+                </div>
+
+                <div class="project-actions">
+                  <a
+                    class="project-link"
+                    href="https://github.com/plim7plim/whoiswho"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    ><i class="fa-brands fa-github" aria-hidden="true"></i
+                    ><span data-i18n="update.repository">Ver repositório</span
+                    ><i
+                      class="fa-solid fa-arrow-up-right-from-square"
+                      aria-hidden="true"
+                    ></i
+                  ></a>
+                </div>
+              </div>
+                          <details class="case-study">
+                  <summary data-i18n="audit.case">
+                    Entenda a implementação
+                  </summary>
+                  <dl>
+                    <dt data-i18n="recent.whoiswho.label0">Problema</dt>
+                    <dd data-i18n="recent.whoiswho.body0">
+                      Criar um espaço de perguntas e votação entre participantes,
+                      com resultados fáceis de acompanhar.
+                    </dd>
+                    <dt data-i18n="recent.whoiswho.label1">Implementação</dt>
+                    <dd data-i18n="recent.whoiswho.body1">
+                      Interface em React e TypeScript com Supabase para perfis,
+                      fotos, votos e atualizações Realtime. O schema aplica voto
+                      único por identidade, impede votar em si mesmo e define
+                      políticas RLS.
+                    </dd>
+                    <dt data-i18n="recent.whoiswho.label2">Como verificar</dt>
+                    <dd data-i18n="recent.whoiswho.body2">
+                      TypeScript, build e 15 testes locais passaram nesta revisão.
+                      A captura usa o modo local, sem dados de participantes; esse
+                      modo não compartilha votos entre dispositivos. O README
+                      explica a configuração do Supabase e os limites da
+                      identidade anônima.
+                    </dd>
+                  </dl>
+                </details>
+            </article>
+            <article class="project-card" id="project-desafio-medusa-kali">
+              <a
+                class="project-preview"
+                href="https://github.com/plim7plim/desafio-medusa-kali"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <div class="browser-bar" aria-hidden="true">
+                  <i></i><i></i><i></i
+                  ><span>github.com / desafio-medusa-kali</span>
+                </div>
+                <div class="project-screen">
+                  <img
+                    src="assets/projects/dio-medusa-smb.webp"
+                    width="1365"
+                    height="692"
+                    alt="Captura real da listagem de compartilhamentos SMB no Kali Linux."
+                    data-i18n-alt="lab.preview"
+                    loading="lazy"
+                    decoding="async"
+                  /></div
+              ></a>
+              <div class="project-info">
+                <span class="project-kind" data-i18n="lab.kind"
+                  >Estudo guiado · DIO</span
+                >
+                <h3 data-i18n="lab.title">
+                  Laboratório de cibersegurança · DIO
+                </h3>
+                <p data-i18n="lab.desc">
+                  Desafio guiado da DIO em laboratório local isolado:
+                  identificação de serviços, testes de credenciais com Medusa e
+                  enumeração SMB em uma VM Metasploitable 2. O relatório
+                  distingue os resultados confirmados dos testes HTTP
+                  inconclusivos.
+                </p>
+                <div class="techs">
+                  <span>Kali Linux</span><span>Medusa</span><span>Nmap</span
+                  ><span>SMB</span>
+                </div>
+                <div class="project-actions">
+                  <a
+                    class="project-link"
+                    href="https://github.com/plim7plim/desafio-medusa-kali"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    ><i class="fa-brands fa-github" aria-hidden="true"></i
+                    ><span data-i18n="update.repository"
+                      >Ver repositório</span
+                    ></a
+                  >
+                </div>
+              </div>
+            </article>
+
             <article class="project-card" id="project-portalUEG">
               <a
                 class="project-preview"
@@ -1529,65 +1355,6 @@
                 </div>
               </div>
             </article>
-            <article class="project-card" id="project-arquivo7">
-              <a class="project-preview" href="https://misteriodaueg.vercel.app/" target="_blank" rel="noopener noreferrer">
-                <div class="browser-bar" aria-hidden="true"><i></i><i></i><i></i><span>misteriodaueg.vercel.app</span></div>
-                <div class="project-screen"><img src="assets/projects/arquivo7-ueg.webp" alt="Tela inicial do Arquivo 7, com estética de terminal e apresentação da investigação fictícia." data-i18n-alt="maintenance.arquivo7.preview" width="1365" height="900" loading="lazy" decoding="async" /></div>
-              </a>
-              <div class="project-info">
-                <p class="project-kind" data-i18n="maintenance.arquivo7.kind">Jogo web · Investigação fictícia</p>
-                <h3>Arquivo 7 · UEG</h3>
-                <p data-i18n="maintenance.arquivo7.desc">Jogo de investigação digital para a recepção de calouros da UEG em Itaberaí. Reúne sete enigmas, cartas, acervos e placar de progresso, com validação das respostas no Supabase. Interface em HTML, CSS e JavaScript, publicada na Vercel.</p>
-                <div class="techs"><span>HTML &amp; CSS</span><span>JavaScript</span><span>Supabase</span></div>
-                <div class="project-actions">
-                  <a class="project-live" href="https://misteriodaueg.vercel.app/" target="_blank" rel="noopener noreferrer"><span data-i18n="design.live">Ver projeto</span> <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
-                  <a class="project-link" href="https://github.com/plim7plim/misterioDaUEG" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-github" aria-hidden="true"></i> <span data-i18n="update.repository">Ver repositório</span></a>
-                </div>
-              </div>
-            </article>
-            <article class="project-card" id="project-accounting-agent">
-              <a class="project-preview" href="https://github.com/plim7plim/accounting-agent" target="_blank" rel="noopener noreferrer">
-                <div class="browser-bar" aria-hidden="true"><i></i><i></i><i></i><span>github.com / accounting-agent</span></div>
-                <div class="project-screen"><img src="assets/projects/preview-accounting-agent.webp" alt="" width="1365" height="900" loading="lazy" decoding="async" /></div>
-                <span class="preview-caption" data-i18n="maintenance.sourcePreview">Código-fonte público · não é prévia de uma aplicação</span>
-              </a>
-              <div class="project-info">
-                <p class="project-kind" data-i18n="maintenance.accounting-agent.kind">Estudo guiado · I2A2 Brasil</p>
-                <h3 data-i18n="maintenance.accounting-agent.title">Accounting Agent</h3>
-                <p data-i18n="maintenance.accounting-agent.desc">Protótipo educacional em Python, baseado no template do I2A2 Brasil. Além da classificação de lançamentos fictícios, inclui planejamento, chamadas de ferramentas, validação de partidas dobradas e registros JSONL. Os testes usam respostas simuladas; a execução completa com um LLM real ainda está pendente.</p>
-                <div class="techs"><span>Python</span><span>API Chat Completions</span><span>pytest</span></div>
-                <div class="project-actions">
-                  <a class="project-link" href="https://github.com/plim7plim/accounting-agent" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-github" aria-hidden="true"></i> <span data-i18n="update.repository">Ver repositório</span> <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
-                </div>
-              </div>
-            </article>
-            <article class="project-card" id="project-desafio-dio-guardduty">
-              <a class="project-preview" href="https://github.com/plim7plim/desafio-dio-guardduty" target="_blank" rel="noopener noreferrer">
-                <div class="browser-bar" aria-hidden="true"><i></i><i></i><i></i><span>github.com / desafio-dio-guardduty</span></div>
-                <div class="project-screen"><img src="assets/projects/preview-desafio-dio-guardduty.webp" alt="" width="1365" height="900" loading="lazy" decoding="async" /></div>
-                <span class="preview-caption" data-i18n="maintenance.sourcePreview">Código-fonte público · não é prévia de uma aplicação</span>
-              </a>
-              <div class="project-info">
-                <p class="project-kind" data-i18n="maintenance.desafio-dio-guardduty.kind">Desafio de estudo · DIO</p>
-                <h3 data-i18n="maintenance.desafio-dio-guardduty.title">Investigação de alertas GuardDuty</h3>
-                <p data-i18n="maintenance.desafio-dio-guardduty.desc">Prompt de investigação para um cenário fictício de alerta SSH no Amazon GuardDuty. Organiza hipóteses, evidências, contenção reversível e pendências, com testes de mesa documentados. Não representa resposta a um incidente real.</p>
-                <div class="techs"><span>Amazon GuardDuty</span><span>Markdown</span><span>Engenharia de prompts</span></div>
-                <div class="project-actions">
-                  <a class="project-link" href="https://github.com/plim7plim/desafio-dio-guardduty" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-github" aria-hidden="true"></i> <span data-i18n="update.repository">Ver repositório</span> <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
-                </div>
-              </div>
-            </article>
-            <article class="project-card" id="project-blu-gerencial">
-              <div class="project-info">
-                <p class="project-kind" data-i18n="maintenance.blu.kind">Painel web · Código público</p>
-                <h3 data-i18n="maintenance.blu.title">Painel gerencial BLU</h3>
-                <p data-i18n="maintenance.blu.desc">Painel com mapa de propostas por UF, filtros por status e acompanhamento de metas. Interface em JavaScript e servidor Node.js com persistência SQLite.</p>
-                <div class="techs"><span>JavaScript</span><span>Node.js</span><span>SQLite</span><span>GeoJSON</span></div>
-                <div class="project-actions">
-                  <a class="project-link" href="https://github.com/plim7plim/siteIgorLeads" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-github" aria-hidden="true"></i> <span data-i18n="update.repository">Ver repositório</span> <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
-                </div>
-              </div>
-            </article>
             <article class="project-card" id="project-ueg2">
               <a
                 class="project-preview"
@@ -1653,33 +1420,231 @@
                 </div>
               </div>
             </article>
-            <article class="project-card" id="project-aulasUEG">
-              <a
-                class="project-preview"
-                href="https://github.com/plim7plim/aulasUEG"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="Abrir Aulas da UEG"
-                data-i18n-aria="audit.open.aulasUEG"
-              >
-                <div class="browser-bar" aria-hidden="true">
-                  <i></i><i></i><i></i><span>github.com / aulasUEG</span>
-                </div>
-                <div class="project-screen">
-                  <img
-                    src="assets/projects/preview-aulasUEG.webp"
-                    alt="Código-fonte real de um exercício de sequência Tribonacci."
-                    data-i18n-alt="photos.aulasUEG"
-                    width="1365"
-                    height="900"
-                    loading="lazy"
-                    decoding="async"
-                  />
-                </div>
+          </div>
+          <h3 class="projects-subtitle" data-i18n="projects.codeHeading">Código, APIs e estudos</h3>
+          <div class="projects-grid code-projects">
+            <article class="project-card" id="project-grafnaLoki">
+              <a class="repository-preview" href="https://github.com/plim7plim/grafnaLoki" target="_blank" rel="noopener noreferrer">
+                <i class="fa-brands fa-github" aria-hidden="true"></i>
+                <span>github.com / grafnaLoki</span>
+                <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
               </a>
-              <p class="preview-caption" data-i18n="photos.aulasUEG">
-                Código-fonte real de um exercício de sequência Tribonacci.
-              </p>
+
+              <div class="project-info">
+                <span class="project-kind" data-i18n="audit.badge.java"
+                  >Estudo de backend</span
+                >
+                <h3>
+                  <a
+                    data-i18n="update.7"
+                    href="https://github.com/plim7plim/grafnaLoki"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    >Observabilidade com Java</a
+                  >
+                </h3>
+                <p data-i18n="update.12">
+                  Projeto de estudo de uma API de cursos com Spring Boot, logs
+                  estruturados para Loki e métricas com Actuator e Prometheus.
+                </p>
+                <div class="techs">
+                  <span>Java & Spring Boot</span><span>Loki & Prometheus</span
+                  ><span>Docker</span>
+                </div>
+
+
+                <div class="project-actions">
+                  <a
+                    class="project-link"
+                    href="https://github.com/plim7plim/grafnaLoki"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    ><i class="fa-brands fa-github" aria-hidden="true"></i>
+                    <span data-i18n="update.repository">Ver repositório</span>
+                    <i
+                      class="fa-solid fa-arrow-up-right-from-square"
+                      aria-hidden="true"
+                    ></i
+                  ></a>
+                </div>
+              </div>
+                          <details class="case-study">
+                  <summary data-i18n="audit.case">
+                    Entenda a implementação
+                  </summary>
+                  <dl>
+                    <dt data-i18n="case.grafnaLoki.0.label">Problema</dt>
+                    <dd data-i18n="case.grafnaLoki.0.body">
+                      Investigar o comportamento de uma API de cursos por meio
+                      de logs e métricas.
+                    </dd>
+                    <dt data-i18n="case.grafnaLoki.1.label">
+                      Escopo implementado
+                    </dt>
+                    <dd data-i18n="case.grafnaLoki.1.body">
+                      Projeto de estudo com Spring Boot, camadas
+                      controller/service/repository, tratamento de erros e
+                      dependências de Actuator e Prometheus.
+                    </dd>
+                    <dt data-i18n="case.grafnaLoki.2.label">Decisão técnica</dt>
+                    <dd data-i18n="case.grafnaLoki.2.body">
+                      Logback separa saída JSON no console e envio ao Loki, com
+                      rótulos de aplicação, host e nível para organizar os
+                      registros.
+                    </dd>
+                    <dt data-i18n="case.grafnaLoki.3.label">Como verificar</dt>
+                    <dd data-i18n="case.grafnaLoki.3.body">
+                      Consulte pom.xml, src/main/resources/logback.xml e
+                      CursoController.java. O arquivo de teste existente
+                      verifica o carregamento do contexto.
+                    </dd>
+                    <dt data-i18n="case.grafnaLoki.4.label">Limitações</dt>
+                    <dd data-i18n="case.grafnaLoki.4.body">
+                      Projeto de estudo sem demonstração pública. PostgreSQL e
+                      Loki exigem ambiente configurado; o teste de contexto não
+                      cobre todos os endpoints.
+                    </dd>
+                  </dl>
+                  <a
+                    href="https://github.com/plim7plim/grafnaLoki/blob/main/src/main/resources/logback.xml"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    data-i18n="audit.codeEvidence"
+                    >Examinar código e documentação</a
+                  >
+                </details>
+            </article>
+            <article class="project-card" id="project-projeto_go_alura">
+              <a class="repository-preview" href="https://github.com/plim7plim/projeto_go_alura" target="_blank" rel="noopener noreferrer">
+                <i class="fa-brands fa-github" aria-hidden="true"></i>
+                <span>github.com / projeto_go_alura</span>
+                <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
+              </a>
+
+              <div class="project-info">
+                <span class="project-kind" data-i18n="audit.badge.go"
+                  >Estudo guiado · Alura</span
+                >
+                <h3>
+                  <a
+                    data-i18n="update.6"
+                    href="https://github.com/plim7plim/projeto_go_alura"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    >API de alunos em Go</a
+                  >
+                </h3>
+                <p data-i18n="update.11">
+                  Projeto de estudo da Alura com API em Go, framework Gin,
+                  persistência com GORM e PostgreSQL, testes e workflow no
+                  GitHub Actions.
+                </p>
+                <div class="techs">
+                  <span>Go & Gin</span><span>PostgreSQL</span
+                  ><span>GitHub Actions</span>
+                </div>
+
+
+                <div class="project-actions">
+                  <a
+                    class="project-link"
+                    href="https://github.com/plim7plim/projeto_go_alura"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    ><i class="fa-brands fa-github" aria-hidden="true"></i>
+                    <span data-i18n="update.repository">Ver repositório</span>
+                    <i
+                      class="fa-solid fa-arrow-up-right-from-square"
+                      aria-hidden="true"
+                    ></i
+                  ></a>
+                </div>
+              </div>
+                          <details class="case-study">
+                  <summary data-i18n="audit.case">
+                    Entenda a implementação
+                  </summary>
+                  <dl>
+                    <dt class="" data-i18n="audit.go.0.label">Problema</dt>
+                    <dd class="" data-i18n="audit.go.0.body">
+                      Praticar uma API de cadastro e consulta de alunos com
+                      persistência e testes de rotas.
+                    </dd>
+                    <dt class="" data-i18n="audit.go.1.label">Implementação</dt>
+                    <dd class="" data-i18n="audit.go.1.body">
+                      Gin organiza as rotas HTTP e GORM conecta os modelos ao
+                      PostgreSQL. O código inclui operações de consulta, edição
+                      e exclusão.
+                    </dd>
+                    <dt class="" data-i18n="audit.go.2.label">
+                      Como verificar
+                    </dt>
+                    <dd class="" data-i18n="audit.go.2.body">
+                      main_test.go contém testes de handlers com httptest e
+                      testify. O workflow go.yml configura PostgreSQL e executa
+                      os testes no GitHub Actions; o resultado da execução deve
+                      ser consultado no repositório.
+                    </dd>
+                  </dl>
+                  <a
+                    href="https://github.com/plim7plim/projeto_go_alura/blob/main/main_test.go"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    data-i18n="audit.codeEvidence"
+                    >Examinar código e documentação</a
+                  >
+                </details>
+            </article>
+            <article class="project-card" id="project-accounting-agent">
+              <a class="repository-preview" href="https://github.com/plim7plim/accounting-agent" target="_blank" rel="noopener noreferrer">
+                <i class="fa-brands fa-github" aria-hidden="true"></i>
+                <span>github.com / accounting-agent</span>
+                <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
+              </a>
+              <div class="project-info">
+                <p class="project-kind" data-i18n="maintenance.accounting-agent.kind">Estudo guiado · I2A2 Brasil</p>
+                <h3 data-i18n="maintenance.accounting-agent.title">Accounting Agent</h3>
+                <p data-i18n="maintenance.accounting-agent.desc">Protótipo educacional em Python, baseado no template do I2A2 Brasil. Além da classificação de lançamentos fictícios, inclui planejamento, chamadas de ferramentas, validação de partidas dobradas e registros JSONL. Os testes usam respostas simuladas; a execução completa com um LLM real ainda está pendente.</p>
+                <div class="techs"><span>Python</span><span>API Chat Completions</span><span>pytest</span></div>
+                <div class="project-actions">
+                  <a class="project-link" href="https://github.com/plim7plim/accounting-agent" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-github" aria-hidden="true"></i> <span data-i18n="update.repository">Ver repositório</span> <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
+                </div>
+              </div>
+            </article>
+            <article class="project-card" id="project-desafio-dio-guardduty">
+              <a class="repository-preview" href="https://github.com/plim7plim/desafio-dio-guardduty" target="_blank" rel="noopener noreferrer">
+                <i class="fa-brands fa-github" aria-hidden="true"></i>
+                <span>github.com / desafio-dio-guardduty</span>
+                <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
+              </a>
+              <div class="project-info">
+                <p class="project-kind" data-i18n="maintenance.desafio-dio-guardduty.kind">Desafio de estudo · DIO</p>
+                <h3 data-i18n="maintenance.desafio-dio-guardduty.title">Investigação de alertas GuardDuty</h3>
+                <p data-i18n="maintenance.desafio-dio-guardduty.desc">Prompt de investigação para um cenário fictício de alerta SSH no Amazon GuardDuty. Organiza hipóteses, evidências, contenção reversível e pendências, com testes de mesa documentados. Não representa resposta a um incidente real.</p>
+                <div class="techs"><span>Amazon GuardDuty</span><span>Markdown</span><span>Engenharia de prompts</span></div>
+                <div class="project-actions">
+                  <a class="project-link" href="https://github.com/plim7plim/desafio-dio-guardduty" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-github" aria-hidden="true"></i> <span data-i18n="update.repository">Ver repositório</span> <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
+                </div>
+              </div>
+            </article>
+            <article class="project-card" id="project-blu-gerencial">
+              <div class="project-info">
+                <p class="project-kind" data-i18n="maintenance.blu.kind">Painel web · Código público</p>
+                <h3 data-i18n="maintenance.blu.title">Painel gerencial BLU</h3>
+                <p data-i18n="maintenance.blu.desc">Painel com mapa de propostas por UF, filtros por status e acompanhamento de metas. Interface em JavaScript e servidor Node.js com persistência SQLite.</p>
+                <div class="techs"><span>JavaScript</span><span>Node.js</span><span>SQLite</span><span>GeoJSON</span></div>
+                <div class="project-actions">
+                  <a class="project-link" href="https://github.com/plim7plim/siteIgorLeads" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-github" aria-hidden="true"></i> <span data-i18n="update.repository">Ver repositório</span> <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
+                </div>
+              </div>
+            </article>
+            <article class="project-card" id="project-aulasUEG">
+              <a class="repository-preview" href="https://github.com/plim7plim/aulasUEG" target="_blank" rel="noopener noreferrer">
+                <i class="fa-brands fa-github" aria-hidden="true"></i>
+                <span>github.com / aulasUEG</span>
+                <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
+              </a>
+
               <div class="project-info">
                 <h3>
                   <a
@@ -1723,33 +1688,12 @@
               </div>
             </article>
             <article class="project-card" id="project-botIA">
-              <a
-                class="project-preview"
-                href="https://github.com/plim7plim/botIA"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="Abrir Bot IA"
-                data-i18n-aria="audit.open.botIA"
-              >
-                <div class="browser-bar" aria-hidden="true">
-                  <i></i><i></i><i></i><span>github.com / botIA</span>
-                </div>
-                <div class="project-screen">
-                  <img
-                    src="assets/projects/preview-botIA.webp"
-                    alt="Manifesto real das dependências do Bot IA; não é prévia da aplicação."
-                    data-i18n-alt="photos.botIA"
-                    width="1365"
-                    height="900"
-                    loading="lazy"
-                    decoding="async"
-                  />
-                </div>
+              <a class="repository-preview" href="https://github.com/plim7plim/botIA" target="_blank" rel="noopener noreferrer">
+                <i class="fa-brands fa-github" aria-hidden="true"></i>
+                <span>github.com / botIA</span>
+                <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
               </a>
-              <p class="preview-caption" data-i18n="photos.botIA">
-                Manifesto real das dependências do Bot IA; não é prévia da
-                aplicação.
-              </p>
+
               <div class="project-info">
                 <h3>
                   <a
@@ -1792,34 +1736,12 @@
               </div>
             </article>
             <article class="project-card" id="project-metasDiarias">
-              <a
-                class="project-preview"
-                href="https://github.com/plim7plim/metasDiarias"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="Abrir Metas"
-                data-i18n-aria="audit.open.metasDiarias"
-              >
-                <div class="browser-bar" aria-hidden="true">
-                  <i></i><i></i><i></i
-                  ><span>constancia.plinioportifolio.xyz</span>
-                </div>
-                <div class="project-screen">
-                  <img
-                    src="assets/projects/preview-metasDiarias.webp"
-                    alt="Código-fonte real da lógica de progresso; demo público indisponível."
-                    data-i18n-alt="photos.metasDiarias"
-                    width="1365"
-                    height="900"
-                    loading="lazy"
-                    decoding="async"
-                  />
-                </div>
+              <a class="repository-preview" href="https://github.com/plim7plim/metasDiarias" target="_blank" rel="noopener noreferrer">
+                <i class="fa-brands fa-github" aria-hidden="true"></i>
+                <span>github.com / metasDiarias</span>
+                <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
               </a>
-              <p class="preview-caption" data-i18n="photos.metasDiarias">
-                Código-fonte real da lógica de progresso; demo público
-                indisponível.
-              </p>
+
               <div class="project-info">
                 <h3>
                   <a
@@ -3110,6 +3032,6 @@
       <button class="btn oikawa-close" type="button" data-i18n="oikawa.close">Fechar fotos</button>
       <a class="oikawa-source" href="https://www.touchthedream.jp/aobajohsai" target="_blank" rel="noopener noreferrer" data-i18n="oikawa.source">Arte adicional · Haikyu!! Touch the Dream</a>
     </div>
-    <script type="module" src="script.js"></script>
+    <script type="module" src="script.js?v=20261214-projects"></script>
   </body>
 </html>

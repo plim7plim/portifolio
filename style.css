@@ -909,6 +909,7 @@ main {
 }
 .projects-grid {
   display: grid;
+  align-items: stretch;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: var(--card-gap);
 }
@@ -931,11 +932,41 @@ main {
   display: block;
   text-decoration: none;
   overflow: hidden;
-  padding: 16px 16px 0;
+  padding: 12px 12px 0;
   background: var(--raised);
 }
+.repository-preview {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 64px;
+  padding: 18px 26px;
+  border-bottom: 1px solid var(--card-border);
+  background: var(--raised);
+  color: var(--text2);
+  text-decoration: none;
+}
+.repository-preview > .fa-github {
+  font-size: 1.5rem;
+  color: var(--primary);
+}
+.repository-preview span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  font-size: 0.875rem;
+}
+.repository-preview > i:last-child {
+  margin-left: auto;
+  flex-shrink: 0;
+}
+.repository-preview:hover {
+  color: var(--primary);
+}
+.project-card > .case-study {
+  margin: 0 20px 18px;
+}
 .browser-bar {
-  height: 30px;
+  height: 44px;
   display: flex;
   align-items: center;
   gap: 5px;
@@ -962,7 +993,7 @@ main {
   color: var(--text2);
 }
 .project-screen {
-  aspect-ratio: 1365/900;
+  aspect-ratio: 16 / 10;
   overflow: hidden;
   background: var(--surface);
   position: relative;
@@ -981,13 +1012,13 @@ main {
   transform: scale(1.035);
 }
 .project-info {
-  padding: 26px;
+  padding: 20px;
   display: flex;
   flex-direction: column;
   flex: 1;
 }
 .project-info h3 {
-  font-size: 24px;
+  font-size: clamp(1.2rem, 1.8vw, 1.5rem);
   font-weight: 500;
   letter-spacing: -0.035em;
   margin-bottom: 12px;
@@ -1235,13 +1266,13 @@ main {
   gap: 14px;
   padding: var(--card-padding);
 }
-.comment-form input,
 .comment-form :is(input, textarea):focus-visible,
 .certificate-search input:focus-visible {
   border-color: var(--primary);
   outline: 2px solid var(--primary);
   outline-offset: 3px;
 }
+.comment-form input,
 .comment-form textarea {
   width: 100%;
   min-width: 0;
@@ -1337,27 +1368,9 @@ footer {
   transform: none;
 }
 /* Evidence and professional content hierarchy. */
-@media (min-width: 961px) {
-  #project-appUEG {
-    display: grid;
-    grid-template-columns: 1.2fr 1fr;
-    align-items: start;
-  }
-  #project-appUEG .project-info {
-    grid-column: 2;
-    grid-row: 1 / 4;
-    height: 100%;
-  }
-  #project-appUEG > .project-gallery {
-    grid-column: 1;
-  }
-}
-@media (min-width: 761px) {
-  .featured-projects > #project-appUEG {
-    grid-column: 1 / -1;
-  }
-  .featured-projects > #project-appUEG .project-screen {
-    aspect-ratio: 1600 / 719;
+@media (min-width: 1100px) {
+  .code-projects {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
 .project-kind,
@@ -1719,6 +1732,7 @@ summary:focus-visible {
 
 /* Project galleries: manual controls, with the original link as fallback. */
 .project-gallery {
+  position: relative;
   min-width: 0;
 }
 .project-gallery .project-screen {
@@ -1727,7 +1741,8 @@ summary:focus-visible {
 .project-gallery .project-screen > img {
   position: absolute;
   inset: 0;
-  object-fit: contain;
+  object-fit: cover;
+  object-position: top;
   transition: none;
 }
 .project-gallery .project-screen > img[hidden] {
@@ -1737,12 +1752,22 @@ summary:focus-visible {
   transform: none;
 }
 .gallery-controls {
+  position: absolute;
+  z-index: 2;
+  top: 13px;
+  right: 17px;
+  margin: 0;
+  width: max-content;
+  max-width: calc(100% - 24px);
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 8px;
-  padding: 8px 16px 0;
-  background: var(--raised);
+  padding: 3px 5px;
+  border: 1px solid #a4d8d536;
+  border-radius: 10px;
+  background: #142629eb;
+  color: #eaf3f1;
 }
 .gallery-arrow,
 .gallery-dot {
@@ -1757,7 +1782,7 @@ summary:focus-visible {
   min-height: var(--touch-size);
 }
 .gallery-arrow {
-  font-size: 21px;
+  font-size: 16px;
   transition:
     background 180ms,
     color 180ms,
@@ -1780,8 +1805,8 @@ summary:focus-visible {
 }
 .gallery-dot::before {
   content: "";
-  width: 8px;
-  height: 8px;
+  width: 5px;
+  height: 5px;
   border-radius: 50%;
   background: var(--text2);
   transition:
@@ -1791,20 +1816,21 @@ summary:focus-visible {
 .gallery-dot[aria-current="true"]::before {
   transform: scale(1.1);
   background: var(--primary);
-  outline: 2px solid var(--primary);
-  outline-offset: 3px;
+  outline: none;
 }
 .gallery-dot:hover::before {
   background: var(--primary);
 }
-.gallery-status {
-  margin: 0;
-  padding: 4px 16px 12px;
-  min-height: 48px;
-  background: var(--raised);
-  color: var(--text2);
-  font-size: 0.8125rem;
-  text-align: center;
+.gallery-status,
+.project-card > .preview-caption {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
 @media (forced-colors: active) {
   html,
@@ -2549,5 +2575,176 @@ html:has(.oikawa-scattered) {
   100% {
     opacity: 1;
     transform: none;
+  }
+}
+
+/* Implementation details open without changing the project grid. */
+.implementation-dialog {
+  width: min(48rem, calc(100% - 2rem));
+  max-height: min(85dvh, 52rem);
+  margin: auto;
+  padding: clamp(1.25rem, 3vw, 2rem);
+  border: 1px solid var(--card-border);
+  border-radius: var(--radius);
+  color: var(--text);
+  background: var(--surface);
+  box-shadow: 0 24px 80px #0005;
+  overflow-y: auto;
+}
+.implementation-dialog::backdrop {
+  background: #08191bcc;
+}
+.implementation-dialog header {
+  position: static;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+  border: 0;
+  background: transparent;
+  padding: 0;
+}
+.implementation-dialog h2 {
+  font-size: clamp(1.3rem, 3vw, 1.8rem);
+  line-height: 1.3;
+}
+.implementation-dialog button {
+  flex-shrink: 0;
+  min-width: 44px;
+  min-height: 44px;
+  border: 1px solid var(--card-border);
+  border-radius: 8px;
+  background: var(--raised);
+  color: var(--text);
+  font-size: 1.5rem;
+}
+.implementation-dialog dt {
+  font-weight: 600;
+  margin-top: 1.25rem;
+}
+.implementation-dialog dd {
+  margin: 0.5rem 0 0;
+  line-height: 1.75;
+  color: var(--text2);
+}
+.implementation-dialog > p {
+  color: var(--text2);
+  line-height: 1.8;
+}
+.implementation-dialog a {
+  display: inline-block;
+  margin-top: 1rem;
+  color: var(--primary);
+}
+body:has(.implementation-dialog[open]) {
+  overflow: hidden;
+}
+
+.projects-subtitle {
+  margin: 2.5rem 0 1rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--card-border);
+  font-size: 1.2rem;
+  color: var(--text);
+}
+@media (min-width: 761px) and (max-width: 1099px) {
+  .projects-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Compact, consistent project presentation. */
+.project-info > .project-kind {
+  margin-bottom: 8px;
+  font-size: 0.75rem;
+  font-weight: 500;
+  line-height: 1.5;
+  color: var(--primary);
+}
+.project-info > p.is-collapsible:not(.is-expanded) {
+  min-height: 5.4em;
+}
+.project-info .techs {
+  gap: 5px;
+  margin-bottom: 18px;
+}
+.project-info .techs span {
+  padding: 3px 6px;
+  font-size: 0.8125rem;
+  line-height: 1.5;
+}
+.project-info .project-actions {
+  gap: 8px;
+}
+.project-info .project-actions a {
+  font-size: 0.8125rem;
+}
+.gallery-controls .gallery-arrow,
+.gallery-controls .gallery-dot {
+  background: transparent;
+  color: #eaf3f1;
+  border-color: transparent;
+}
+.gallery-controls .gallery-dot::before {
+  background: #bddbd6;
+}
+.gallery-controls .gallery-dot[aria-current="true"]::before {
+  background: #8bc7c4;
+  outline-color: #8bc7c4;
+}
+
+.gallery-controls .gallery-arrow {
+  min-width: 32px;
+  min-height: 32px;
+  width: 32px;
+  height: 32px;
+}
+.gallery-controls .gallery-dot {
+  min-width: 20px;
+  min-height: 32px;
+  width: 20px;
+  height: 32px;
+}
+@media (pointer: coarse) {
+  .gallery-controls .gallery-arrow {
+    min-width: 44px;
+    min-height: 44px;
+  }
+  .gallery-controls .gallery-dot {
+    min-width: 24px;
+    min-height: 44px;
+  }
+}
+
+.project-gallery .browser-bar span {
+  margin-inline: 4px 0;
+  max-width: calc(100% - 190px);
+}
+.gallery-controls {
+  border: 0;
+  padding: 2px;
+  background: var(--raised);
+  color: var(--text);
+}
+.gallery-controls .gallery-arrow,
+.gallery-controls .gallery-dot {
+  color: var(--text);
+}
+.gallery-controls .gallery-dot::before {
+  background: var(--text2);
+}
+.gallery-controls .gallery-dot[aria-current="true"]::before {
+  background: var(--primary);
+}
+@media (pointer: coarse) {
+  .gallery-controls {
+    top: 12px;
+  }
+  .browser-bar {
+    height: 48px;
+  }
+  .project-gallery .browser-bar span {
+    max-width: calc(100% - 218px);
   }
 }

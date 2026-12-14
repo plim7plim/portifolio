@@ -9,8 +9,8 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="style.css" />
-    <link rel="stylesheet" href="certificados.css" />
+    <link rel="stylesheet" href="style.css?v=20261214-projects" />
+    <link rel="stylesheet" href="certificados.css?v=20261214-projects" />
     <script type="module" src="certificados.js"></script>
   </head>
   <body class="certificate-page light">
@@ -21,21 +21,21 @@
       <h1>Certificados</h1>
       <p>Certificações profissionais, bootcamps, cursos e comprovantes de projetos.</p>
       <form class="catalog-filters" id="catalog-filters" hidden>
-        <label>Buscar <input type="search" name="query" placeholder="Ex.: Java, Linux, AWS" /></label>
+        <label>Buscar certificados <input type="search" name="query" placeholder="Ex.: Java, Linux, AWS" /></label>
         <label>Instituição <select name="issuer"><option value="">Todas</option></select></label>
         <label>Área <select name="theme"><option value="">Todas</option></select></label>
-        <label>Tipo <select name="kind"><option value="">Todos</option></select></label>
+        <label>Tipo de formação <select name="kind"><option value="">Todos</option></select></label>
         <label>Ordenar por
           <select name="sort">
-            <option value="weight">Peso da credencial</option>
-            <option value="date">Data mais recente</option>
+            <option value="weight">Relevância da formação</option>
+            <option value="date">Mais recentes</option>
             <option value="hours">Maior carga horária</option>
-            <option value="title">Título de A a Z</option>
+            <option value="title">Título: A–Z</option>
           </select>
         </label>
         <button type="reset" class="certificate-btn">Limpar filtros</button>
       </form>
-      <p class="catalog-note">O peso segue o tipo de credencial: certificações profissionais, bootcamps, formações, projetos, módulos, cursos, mentorias e outros comprovantes. Datas e cargas horárias indisponíveis ficam por último na ordenação correspondente.</p>
+      <p class="catalog-note">A relevância agrupa por tipo de credencial: certificações profissionais, bootcamps, formações, projetos, módulos, cursos, mentorias e outros comprovantes. Datas e cargas horárias indisponíveis ficam por último na ordenação correspondente.</p>
       <p id="catalog-status" role="status">Carregando certificados…</p>
       <ul id="catalog-results" class="catalog-results" aria-label="Certificados"></ul>
       <noscript>Ative o JavaScript para usar o catálogo ou consulte a <a href="index.html#cursos">seção Formação</a>.</noscript>

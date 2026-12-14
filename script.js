@@ -109,7 +109,7 @@ document
 // Keep long descriptions available without making every project card oversized.
 const descriptionControls = [];
 document
-  .querySelectorAll(".other-projects .project-info > p")
+  .querySelectorAll(".project-card .project-info > p:not(.project-kind)")
   .forEach((description, index) => {
     description.classList.add("is-collapsible");
     description.id = `project-description-${index}`;
@@ -118,10 +118,12 @@ document
     toggle.className = "description-toggle";
     toggle.setAttribute("aria-controls", description.id);
     toggle.setAttribute("aria-expanded", "false");
+    toggle.setAttribute('aria-haspopup', 'dialog');
     toggle.addEventListener("click", () => {
-      const expanded = description.classList.toggle("is-expanded");
-      toggle.setAttribute("aria-expanded", String(expanded));
-      toggle.textContent = t(expanded ? "design.less" : "design.more");
+      const fullDescription = description.cloneNode(true);
+      fullDescription.removeAttribute('id');
+      fullDescription.classList.remove('is-collapsible');
+      openProjectDialog(description.closest('.project-card'), [fullDescription], toggle);
     });
     description.after(toggle);
     descriptionControls.push({ description, toggle });
@@ -267,3 +269,43 @@ document.addEventListener('keydown', (event) => {
   if (event.key === 'Escape' && !oikawaParty.hidden) closeOikawaPhotos();
 });
 document.addEventListener('i18n:change', updatePortraitLabel);
+
+
+// Keep implementation details accessible without stretching neighboring cards.
+const implementationDialog = document.createElement('dialog');
+implementationDialog.className = 'implementation-dialog';
+implementationDialog.setAttribute('aria-labelledby', 'implementation-title');
+document.body.append(implementationDialog);
+let implementationTrigger;
+document.querySelectorAll('.project-card > .case-study').forEach((details) => {
+  const summary = details.querySelector('summary');
+  summary.setAttribute('aria-haspopup', 'dialog');
+  summary.addEventListener('click', (event) => {
+    event.preventDefault();
+    const content = [...details.children].filter((child) => child !== summary)
+      .map((child) => child.cloneNode(true));
+    openProjectDialog(details.closest('.project-card'), content, summary);
+  });
+});
+function openProjectDialog(card, content, trigger) {
+  implementationTrigger = trigger;
+  const header = document.createElement('header');
+  const title = document.createElement('h2');
+  title.id = 'implementation-title';
+  title.textContent = card.querySelector('h3').textContent.trim();
+  const close = document.createElement('button');
+  close.type = 'button';
+  close.textContent = '×';
+  close.setAttribute('aria-label', t('project.closeDetails'));
+  close.addEventListener('click', () => implementationDialog.close());
+  header.append(title, close);
+  implementationDialog.replaceChildren(header, ...content);
+  implementationDialog.showModal();
+}
+implementationDialog.addEventListener('click', (event) => {
+  if (event.target !== implementationDialog) return;
+  const rect = implementationDialog.getBoundingClientRect();
+  if (event.clientX < rect.left || event.clientX > rect.right
+      || event.clientY < rect.top || event.clientY > rect.bottom) implementationDialog.close();
+});
+implementationDialog.addEventListener('close', () => implementationTrigger?.focus({ preventScroll: true }));
