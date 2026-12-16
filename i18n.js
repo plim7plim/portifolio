@@ -326,7 +326,7 @@ const textos = {
     "about.p3":
       "Atualmente também estudo francês, ampliando minha formação e comunicação.",
     "hero.tagline":
-      "Trabalho com desenvolvimento e manutenção de interfaces web na Blu Promotora. Desenvolvo projetos com JavaScript, PHP e bancos de dados e busco oportunidades júnior para contribuir com aplicações web e evoluir no desenvolvimento de APIs.",
+      "Desenvolvo e mantenho interfaces web na Blu Promotora. Meus projetos conectam JavaScript, PHP e bancos de dados.",
     "audit.avatar": "Avatar de Plínio Peixoto",
     "hero.photoAlt": "Retrato de Plínio Peixoto",
     "design.more": "Ler mais",
@@ -744,7 +744,7 @@ const textos = {
     "hero.greeting": "Bonjour !",
     "hero.role": "Développeur Full Stack Junior",
     "hero.tagline":
-      "Je développe et maintiens des interfaces web chez Blu Promotora. Je réalise des projets avec JavaScript, PHP et des bases de données et recherche un poste junior pour contribuer à des applications web et progresser dans le développement d’API.",
+      "Je développe et maintiens des interfaces web chez Blu Promotora. Mes projets associent JavaScript, PHP et bases de données.",
     "hero.ctaCv": "Voir mon CV",
     "hero.photoAlt": "Portrait de Plínio Peixoto",
     "about.title": "À propos de moi",

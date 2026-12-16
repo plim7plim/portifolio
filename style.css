@@ -211,6 +211,16 @@ section > h2::before,
   border: 1px solid #8bc7c426;
   box-shadow: inset 0 0 45px #1e9ba506;
 }
+.ambient-ring::before {
+  content: "";
+  position: absolute;
+  inset: -4px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 50% 4px, var(--primary) 0 3px, transparent 4px);
+  opacity: 0.65;
+  animation: ambient-spin 28s linear infinite;
+}
+.ambient-ring-two::before { animation-duration: 36s; animation-direction: reverse; }
 .ambient-ring::after {
   content: "";
   position: absolute;
@@ -1979,20 +1989,22 @@ button:disabled {
     row-gap: 12px;
   }
   .ambient-ring-one {
-    right: -42%;
+    right: -28%;
+    width: 260px;
+    top: 22%;
   }
   .ambient-ring-two {
-    left: -55%;
+    left: -30%;
+    width: 280px;
   }
   .ambient-glow {
     opacity: 0.7;
   }
-  .ambient-ring-two,
   .ambient-glow-two {
     animation: none;
   }
   .ambient-ring-two::after {
-    animation: none;
+    animation: ambient-spin 32s linear infinite reverse;
   }
   .featured-projects {
     grid-template-columns: minmax(0, 1fr);
@@ -2856,4 +2868,85 @@ section > h2::before, .about-text h2::before, .social-title h2::before {
 }
 @media (prefers-reduced-motion: reduce) {
   .about-card, .timeline-item, .course-card, .social-card { transition: none; }
+}
+
+/* Mobile motion stays on compositor-friendly transforms and opacity. */
+@media (max-width: 760px) and (prefers-reduced-motion: no-preference) {
+  .ambient-ring-one::after { animation-duration: 22s; }
+  .ambient-ring-one::before { animation-duration: 18s; }
+  .hero-greeting { animation: mobile-greeting 700ms var(--ease) both; }
+  .reveal { transform: translate3d(0, 24px, 0) scale(0.985); }
+  .reveal.visible, .reveal:focus-within { transform: none; }
+  .btn, .project-live, .certificate-btn, .gallery-arrow, #themeButton {
+    transition: transform 180ms var(--ease), background-color 180ms;
+  }
+  .btn:active, .project-live:active, .certificate-btn:active,
+  .gallery-arrow:active, #themeButton:active { transform: scale(0.96); }
+  .hero-image { animation: mobile-portrait-arrive 850ms var(--ease) both; }
+}
+@keyframes mobile-greeting {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes mobile-portrait-arrive {
+  from { opacity: 0; transform: translateY(18px) scale(0.94); }
+  to { opacity: 1; transform: none; }
+}
+
+/* Mobile editorial pass: navigation and actions first, details on demand. */
+.mobile-menu-toggle { display: none; }
+@media (max-width: 760px) {
+  body > header {
+    display: flex;
+    flex-wrap: nowrap;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 8px 16px;
+    padding-top: max(8px, env(safe-area-inset-top));
+  }
+  body > header .logo { margin-right: auto; }
+  body > header .header-actions { display: flex; gap: 6px; margin: 0; width: auto; }
+  .mobile-menu-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: 0 10px;
+    border: 1px solid var(--card-border);
+    border-radius: 6px;
+    color: var(--text);
+    background: var(--surface);
+    font-size: 0.875rem;
+  }
+  body > header #menu {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    padding: 8px 16px 12px;
+    border-bottom: 1px solid var(--card-border);
+    background: var(--background);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 4px;
+  }
+  body > header.menu-open #menu { display: grid; }
+  body > header #menu a { padding: 10px 12px; text-align: left; }
+  .hero { padding-top: calc(var(--header-height, 64px) + 2rem); gap: 24px; padding-bottom: 2.5rem; }
+  .hero h1 { font-size: clamp(52px, 13vw, 76px); margin-bottom: 16px; }
+  .hero h2 { margin-bottom: 12px; font-size: 1.125rem; }
+  .hero .buttons { margin-top: 22px; grid-template-columns: 1fr 1fr; }
+  .hero-portrait { width: 55%; max-width: 240px; }
+  main > section:not(.hero) { padding-block: 2.75rem; }
+  .about { gap: 1.5rem; }
+  .about-text p { margin-bottom: 12px; }
+  .summary-header { margin-bottom: 16px; }
+  .ambient-ring { animation: none; }
+  .ambient-ring::before { opacity: 0.45; animation-duration: 32s; }
+  .ambient-ring-one::after { animation-duration: 36s; }
+  .reveal { transform: translateY(12px); transition-duration: 450ms; }
+  .reveal.visible, .reveal:focus-within { transform: none; }
+}
+@media (max-width: 760px) and (prefers-reduced-motion: no-preference) {
+  .hero-portrait { animation: none; }
 }

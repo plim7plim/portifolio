@@ -1,10 +1,35 @@
 import { initPreviewMotion } from "./preview-motion.js";
 import { initProjectGalleries } from "./project-gallery.js?v=20261215-sak";
-import { initI18n, t } from "./i18n.js?v=20261215-sak";
+import { initI18n, t } from "./i18n.js?v=20261216-mobile-audit";
 
 initI18n();
 initProjectGalleries(t);
 initPreviewMotion();
+
+// Keep every destination accessible without a persistent multi-row mobile header.
+const mobileMenuToggle = document.querySelector('.mobile-menu-toggle');
+const mobileMenu = document.getElementById('menu');
+function closeMobileMenu() {
+  mobileMenuToggle.setAttribute('aria-expanded', 'false');
+  document.querySelector('header').classList.remove('menu-open');
+}
+mobileMenuToggle.addEventListener('click', () => {
+  const open = mobileMenuToggle.getAttribute('aria-expanded') !== 'true';
+  mobileMenuToggle.setAttribute('aria-expanded', String(open));
+  document.querySelector('header').classList.toggle('menu-open', open);
+});
+mobileMenu.addEventListener('click', event => {
+  if (event.target.closest('a')) closeMobileMenu();
+});
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape' && mobileMenuToggle.getAttribute('aria-expanded') === 'true') {
+    closeMobileMenu();
+    mobileMenuToggle.focus();
+  }
+});
+document.addEventListener('click', event => {
+  if (!event.target.closest('header')) closeMobileMenu();
+});
 
 const certificateSearch = document.getElementById("cyber-search");
 const certificateResults = document.getElementById("cyber-results");
