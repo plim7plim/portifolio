@@ -36,7 +36,7 @@
 
     <title>Plínio Peixoto | Desenvolvedor Full Stack Júnior</title>
 
-    <link rel="stylesheet" href="style.css?v=20261214-equal-previews" />
+    <link rel="stylesheet" href="style.css?v=20261216-main-refinement" />
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -494,6 +494,36 @@
           </a>
         </nav>
         <div class="projects-grid featured-projects">
+          <article class="project-card" id="project-sakfacil">
+            <a class="project-preview" href="https://parceiros.sakfacil.com.br/" target="_blank" rel="noopener noreferrer" aria-label="Abrir portal de parceiros Sák Fácil" data-i18n-aria="sak.open">
+              <div class="browser-bar" aria-hidden="true"><i></i><i></i><i></i><span>parceiros.sakfacil.com.br</span></div>
+              <div class="project-screen"><img src="assets/projects/sakfacil-dashboard.webp" alt="Dashboard do Sák Fácil em ambiente demonstrativo, com dados fictícios." width="1600" height="1000" loading="lazy" decoding="async" /></div>
+            </a>
+            <p class="preview-caption" data-i18n="sak.preview">Capturas reais do ambiente demonstrativo, com dados fictícios.</p>
+            <div class="project-info">
+              <p class="project-kind" data-i18n="sak.kind">Aplicação web · Corban financeiro</p>
+              <h3 data-i18n="sak.title">Sák Fácil · Portal de parceiros</h3>
+              <p data-i18n="sak.desc">Portal para a operação de correspondentes bancários, com propostas, clientes, comissões, relatórios, metas e capacitação de parceiros. Interface responsiva e publicação na Locaweb, com testes automatizados antes do deploy.</p>
+              <div class="techs"><span>JavaScript</span><span>PHP &amp; MySQL</span><span>Node.js &amp; SQLite</span><span>Playwright</span><span>GitHub Actions · CI/CD</span></div>
+              <div class="project-actions"><a class="project-live" href="https://parceiros.sakfacil.com.br/" target="_blank" rel="noopener noreferrer"><span data-i18n="design.live">Ver projeto</span> <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a></div>
+            </div>
+            <details class="case-study">
+              <summary data-i18n="audit.case">Entenda a implementação</summary>
+              <dl>
+                <dt data-i18n="sak.case.context.label">Contexto e operação</dt>
+                <dd data-i18n="sak.case.context.body">Centralizar o trabalho de um corban financeiro: acompanhar propostas de compra de dívida e gestão de crédito, organizar clientes e vendedores e consultar produção, comissões e metas. O portal também reúne treinamentos, materiais de marketing, calendário e premiações.</dd>
+                <dt data-i18n="sak.case.architecture.label">Implementação</dt>
+                <dd data-i18n="sak.case.architecture.body">Frontend em HTML, CSS e JavaScript puro. Em produção, a API usa PHP 8.3 e MySQL na Locaweb; o ambiente local usa Node.js e SQLite. As duas implementações mantêm as regras de validação, permissões e cálculo de comissões em paridade.</dd>
+                <dt data-i18n="sak.case.access.label">Perfis e rastreabilidade</dt>
+                <dd data-i18n="sak.case.access.body">Permissões por perfil para administrador, operacional, gerente do corban e vendedor. Ajustes manuais de comissão registram usuário, data e motivo no histórico da proposta. A interface adapta o menu e as tabelas para o celular.</dd>
+                <dt data-i18n="sak.case.ci.label">CI: testes para reduzir regressões</dt>
+                <dd data-i18n="sak.case.ci.body">O comando npm test sobe um servidor Node com banco temporário e executa testes de ponta a ponta no Chrome com Playwright. O GitHub Actions executa os testes, gera o pacote PHP e confere a sintaxe com php -l. O job de publicação depende do sucesso desses checks: se falharem, o deploy não é executado. Isso reduz o risco de publicar mudanças que quebrem os fluxos existentes.</dd>
+                <dt data-i18n="sak.case.verify.label">O que as prévias mostram</dt>
+                <dd data-i18n="sak.case.verify.body">As imagens exibem a aplicação real em um ambiente demonstrativo, com nomes, propostas e valores fictícios. O portal publicado exige acesso autorizado para consultar a operação. A documentação e o código local foram usados para conferir a arquitetura e a configuração da CI.</dd>
+              </dl>
+            </details>
+          </article>
+
             <article class="project-card" id="project-arquivo7">
               <a class="project-preview" href="https://misteriodaueg.vercel.app/" target="_blank" rel="noopener noreferrer">
                 <div class="browser-bar" aria-hidden="true"><i></i><i></i><i></i><span>misteriodaueg.vercel.app</span></div>
@@ -646,7 +676,84 @@
                 >
               </details>
             </article>
-          <article class="project-card" id="project-soumaisblu-cadastro">
+
+
+        <article class="project-card" id="project-lpTim">
+              <a
+                class="project-preview"
+                href="https://lptim.vercel.app"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Abrir TIM Ultrafibra"
+                data-i18n-aria="audit.open.lpTim"
+              >
+                <div class="browser-bar" aria-hidden="true">
+                  <i></i><i></i><i></i><span>lptim.vercel.app</span>
+                </div>
+                <div class="project-screen">
+                  <img
+                    src="assets/projects/tim.webp"
+                    alt="Prévia da interface de TIM Ultrafibra"
+                    data-i18n-alt="audit.preview.lpTim"
+                    width="1365"
+                    height="900"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </div>
+              </a>
+              <div class="project-info">
+                <h3>
+                  <a
+                    href="https://github.com/plim7plim/lpTim"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    >TIM Ultrafibra</a
+                  >
+                </h3>
+                <p data-i18n="update.9">
+                  Landing page de planos de internet, com abas para casa e
+                  empresa, detalhes das ofertas em modais e fluxo de
+                  contratação.
+                </p>
+                <div class="techs">
+                  <span>HTML & CSS</span><span>JavaScript</span
+                  ><span>Vercel</span>
+                </div>
+
+                <div class="project-actions">
+                  <a
+                    class="project-live"
+                    href="https://lptim.vercel.app"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    ><span data-i18n="design.live">Ver projeto</span
+                    ><i
+                      class="fa-solid fa-arrow-up-right-from-square"
+                      aria-hidden="true"
+                    ></i></a
+                  ><a
+                    class="project-link"
+                    href="https://github.com/plim7plim/lpTim"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    ><i class="fa-brands fa-github" aria-hidden="true"></i>
+                    <span data-i18n="update.repository">Ver repositório</span>
+                    <i
+                      class="fa-solid fa-arrow-up-right-from-square"
+                      aria-hidden="true"
+                    ></i
+                  ></a>
+                </div>
+              </div>
+            </article>
+        </div>
+        <details class="other-projects">
+          <summary data-i18n="audit.otherProjects">
+            Explorar os outros 17 projetos
+          </summary>
+          <div class="projects-grid">
+<article class="project-card" id="project-soumaisblu-cadastro">
             <a
               class="project-preview"
               href="https://soumaisblu.com.br/cadastro"
@@ -741,82 +848,6 @@
                 >
               </details>
             </article>
-
-        <article class="project-card" id="project-lpTim">
-              <a
-                class="project-preview"
-                href="https://lptim.vercel.app"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="Abrir TIM Ultrafibra"
-                data-i18n-aria="audit.open.lpTim"
-              >
-                <div class="browser-bar" aria-hidden="true">
-                  <i></i><i></i><i></i><span>lptim.vercel.app</span>
-                </div>
-                <div class="project-screen">
-                  <img
-                    src="assets/projects/tim.webp"
-                    alt="Prévia da interface de TIM Ultrafibra"
-                    data-i18n-alt="audit.preview.lpTim"
-                    width="1365"
-                    height="900"
-                    loading="lazy"
-                    decoding="async"
-                  />
-                </div>
-              </a>
-              <div class="project-info">
-                <h3>
-                  <a
-                    href="https://github.com/plim7plim/lpTim"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    >TIM Ultrafibra</a
-                  >
-                </h3>
-                <p data-i18n="update.9">
-                  Landing page de planos de internet, com abas para casa e
-                  empresa, detalhes das ofertas em modais e fluxo de
-                  contratação.
-                </p>
-                <div class="techs">
-                  <span>HTML & CSS</span><span>JavaScript</span
-                  ><span>Vercel</span>
-                </div>
-
-                <div class="project-actions">
-                  <a
-                    class="project-live"
-                    href="https://lptim.vercel.app"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    ><span data-i18n="design.live">Ver projeto</span
-                    ><i
-                      class="fa-solid fa-arrow-up-right-from-square"
-                      aria-hidden="true"
-                    ></i></a
-                  ><a
-                    class="project-link"
-                    href="https://github.com/plim7plim/lpTim"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    ><i class="fa-brands fa-github" aria-hidden="true"></i>
-                    <span data-i18n="update.repository">Ver repositório</span>
-                    <i
-                      class="fa-solid fa-arrow-up-right-from-square"
-                      aria-hidden="true"
-                    ></i
-                  ></a>
-                </div>
-              </div>
-            </article>
-        </div>
-        <details class="other-projects">
-          <summary data-i18n="audit.otherProjects">
-            Explorar os outros 16 projetos
-          </summary>
-          <div class="projects-grid">
           <article class="project-card" id="project-lpPulse">
             <a
               class="project-preview"
@@ -3032,6 +3063,6 @@
       <button class="btn oikawa-close" type="button" data-i18n="oikawa.close">Fechar fotos</button>
       <a class="oikawa-source" href="https://www.touchthedream.jp/aobajohsai" target="_blank" rel="noopener noreferrer" data-i18n="oikawa.source">Arte adicional · Haikyu!! Touch the Dream</a>
     </div>
-    <script type="module" src="script.js?v=20261214-projects"></script>
+    <script type="module" src="script.js?v=20261215-sak"></script>
   </body>
 </html>

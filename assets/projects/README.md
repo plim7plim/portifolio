@@ -50,3 +50,11 @@ Authenticated browser captures of the current interface, using the user-provided
 
 - dio-medusa-smb.webp: evidência original do [laboratório DIO](https://github.com/plim7plim/desafio-medusa-kali/tree/cff7630), otimizada para o portfólio.
 - Revisados também programacaoWebueg (e6e10b8), ueg2 (f106657) e appUEG (e78cd1e). Exercícios complementares e atualização do Mural não exigiram novos cards.
+
+
+## Sák Fácil — 2026-12-15
+
+- sakfacil-dashboard.webp, sakfacil-propostas.webp, sakfacil-treinamentos.webp, sakfacil-login.webp: real application screenshots supplied by the user in the WhatsApp ZIP dated 2026-12-15, optimized from1600×1000 JPEG to WebP.
+- These screens were generated with synthetic records by the source project's portfolio capture workflow; no production customer records were used.
+- Public entry point: https://parceiros.sakfacil.com.br/ (login required for internal operation).
+- Architecture and CI description checked against the source project: package scripts, Playwright test runner, GitHub Actions test/deployment workflows and PHP shared-hosting documentation. This portfolio update does not assert that the operational project's tests were rerun during this task.

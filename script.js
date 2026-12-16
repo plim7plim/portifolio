@@ -1,6 +1,6 @@
 import { initPreviewMotion } from "./preview-motion.js";
-import { initProjectGalleries } from "./project-gallery.js";
-import { initI18n, t } from "./i18n.js";
+import { initProjectGalleries } from "./project-gallery.js?v=20261215-sak";
+import { initI18n, t } from "./i18n.js?v=20261215-sak";
 
 initI18n();
 initProjectGalleries(t);

@@ -10,6 +10,26 @@ const STORAGE_KEY = "idioma";
 
 const textos = {
   pt: {
+    "sak.title": "Sák Fácil · Portal de parceiros",
+    "sak.kind": "Aplicação web · Corban financeiro",
+    "sak.desc": "Portal para a operação de correspondentes bancários, com propostas, clientes, comissões, relatórios, metas e capacitação de parceiros. Interface responsiva e publicação na Locaweb, com testes automatizados antes do deploy.",
+    "sak.preview": "Capturas reais do ambiente demonstrativo, com dados fictícios.",
+    "sak.open": "Abrir portal de parceiros Sák Fácil",
+    "sak.case.context.label": "Contexto e operação",
+    "sak.case.context.body": "Centralizar o trabalho de um corban financeiro: acompanhar propostas de compra de dívida e gestão de crédito, organizar clientes e vendedores e consultar produção, comissões e metas. O portal também reúne treinamentos, materiais de marketing, calendário e premiações.",
+    "sak.case.architecture.label": "Implementação",
+    "sak.case.architecture.body": "Frontend em HTML, CSS e JavaScript puro. Em produção, a API usa PHP 8.3 e MySQL na Locaweb; o ambiente local usa Node.js e SQLite. As duas implementações mantêm as regras de validação, permissões e cálculo de comissões em paridade.",
+    "sak.case.access.label": "Perfis e rastreabilidade",
+    "sak.case.access.body": "Permissões por perfil para administrador, operacional, gerente do corban e vendedor. Ajustes manuais de comissão registram usuário, data e motivo no histórico da proposta. A interface adapta o menu e as tabelas para o celular.",
+    "sak.case.ci.label": "CI: testes para reduzir regressões",
+    "sak.case.ci.body": "O comando npm test sobe um servidor Node com banco temporário e executa testes de ponta a ponta no Chrome com Playwright. O GitHub Actions executa os testes, gera o pacote PHP e confere a sintaxe com php -l. O job de publicação depende do sucesso desses checks: se falharem, o deploy não é executado. Isso reduz o risco de publicar mudanças que quebrem os fluxos existentes.",
+    "sak.case.verify.label": "O que as prévias mostram",
+    "sak.case.verify.body": "As imagens exibem a aplicação real em um ambiente demonstrativo, com nomes, propostas e valores fictícios. O portal publicado exige acesso autorizado para consultar a operação. A documentação e o código local foram usados para conferir a arquitetura e a configuração da CI.",
+    "gallery.sakfacil.0": "Dashboard · dados fictícios",
+    "gallery.sakfacil.1": "Gestão de propostas · dados fictícios",
+    "gallery.sakfacil.2": "Treinamentos de parceiros · demonstração",
+    "gallery.sakfacil.3": "Tela de acesso ao portal",
+
     "project.closeDetails": "Fechar detalhes",
     "lab.title": "Laboratório de cibersegurança · DIO",
     "lab.desc":
@@ -238,7 +258,7 @@ const textos = {
     "audit.credentialProof":
       "Comprovante ainda não disponibilizado neste portfólio.",
     "audit.credentialDone": "Certificação concluída",
-    "audit.otherProjects": "Explorar os outros 16 projetos",
+    "audit.otherProjects": "Explorar os outros 17 projetos",
     "update.2":
       "Projetos selecionados com contexto, decisões técnicas e links para demonstração ou código. Outros trabalhos estão disponíveis ao final da seleção.",
     "audit.open.metasDiarias": "Abrir Metas",
@@ -332,6 +352,26 @@ const textos = {
     "dioCyber.groupAI": "IA e agentes · 7",
   },
   fr: {
+    "sak.title": "Sák Fácil · Portail partenaires",
+    "sak.kind": "Application web · Intermédiation bancaire",
+    "sak.desc": "Portail pour l’activité des correspondants bancaires : propositions, clients, commissions, rapports, objectifs et formation des partenaires. Interface responsive et hébergement Locaweb, avec tests automatisés avant le déploiement.",
+    "sak.preview": "Captures réelles de l’environnement de démonstration, avec données fictives.",
+    "sak.open": "Ouvrir le portail partenaires Sák Fácil",
+    "sak.case.context.label": "Contexte et activité",
+    "sak.case.context.body": "Centraliser le travail d’un correspondant bancaire : suivi des propositions de rachat de dette et de crédit, organisation des clients et vendeurs, consultation de la production, des commissions et des objectifs. Le portail réunit aussi formations, supports marketing, calendrier et récompenses.",
+    "sak.case.architecture.label": "Implémentation",
+    "sak.case.architecture.body": "Frontend en HTML, CSS et JavaScript natif. En production, l’API utilise PHP 8.3 et MySQL chez Locaweb ; l’environnement local utilise Node.js et SQLite. Les deux implémentations conservent les mêmes règles de validation, permissions et calcul des commissions.",
+    "sak.case.access.label": "Rôles et traçabilité",
+    "sak.case.access.body": "Permissions par rôle : administrateur, opérations, responsable du correspondant bancaire et vendeur. Les ajustements manuels de commission enregistrent l’utilisateur, la date et le motif dans l’historique de la proposition. Le menu et les tableaux s’adaptent au mobile.",
+    "sak.case.ci.label": "CI : tests pour réduire les régressions",
+    "sak.case.ci.body": "La commande npm test lance un serveur Node avec une base temporaire et exécute des tests de bout en bout dans Chrome avec Playwright. GitHub Actions exécute les tests, génère le paquet PHP et vérifie la syntaxe avec php -l. La publication dépend de la réussite de ces contrôles : en cas d’échec, le déploiement n’est pas exécuté. Cela réduit le risque de publier des changements qui cassent les parcours existants.",
+    "sak.case.verify.label": "Ce que montrent les aperçus",
+    "sak.case.verify.body": "Les images montrent l’application réelle dans un environnement de démonstration, avec des noms, propositions et montants fictifs. Le portail publié nécessite un accès autorisé. La documentation et le code local ont servi à vérifier l’architecture et la configuration de la CI.",
+    "gallery.sakfacil.0": "Tableau de bord · données fictives",
+    "gallery.sakfacil.1": "Gestion des propositions · données fictives",
+    "gallery.sakfacil.2": "Formation des partenaires · démonstration",
+    "gallery.sakfacil.3": "Connexion au portail",
+
     "projects.codeHeading": "Code, API et études",
     "project.closeDetails": "Fermer les détails",
     "maintenance.arquivo7.title": "Mystère de l’UEG · Arquivo 7",
@@ -569,7 +609,7 @@ const textos = {
     "audit.credentialProof":
       "Justificatif non encore publié dans ce portfolio.",
     "audit.credentialDone": "Certification obtenue",
-    "audit.otherProjects": "Explorer les 16 autres projets",
+    "audit.otherProjects": "Explorer les 17 autres projets",
     "audit.open.metasDiarias": "Ouvrir Metas",
     "audit.preview.metasDiarias": "Aperçu de l’interface de Metas",
     "audit.open.botIA": "Ouvrir Bot IA",

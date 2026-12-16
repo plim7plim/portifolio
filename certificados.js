@@ -1,103 +1,149 @@
-import { initPreviewMotion } from "./preview-motion.js";
-
 try {
-  document.body.classList.toggle("light", localStorage.getItem("portfolio-theme") !== "dark");
-} catch {}
+  document.body.classList.toggle('light', localStorage.getItem('portfolio-theme') !== 'dark');
+} catch { document.body.classList.add('light'); }
 
-const filters = document.getElementById("catalog-filters");
-const results = document.getElementById("catalog-results");
-const status = document.getElementById("catalog-status");
-const collator = new Intl.Collator("pt-BR", { sensitivity: "base" });
-const formatter = new Intl.DateTimeFormat("pt-BR", { timeZone: "UTC" });
-const order = ["Certificação profissional", "Bootcamp", "Formação", "Projeto", "Módulo", "Curso", "Mentoria", "Comprovante"];
-const normalize = (text) => text.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase();
-
-function createCard(certificate) {
-  const card = document.createElement("li");
-  card.className = "course-card catalog-card";
-
-  const title = document.createElement("h2");
-  title.textContent = certificate.title;
-  const category = document.createElement("span");
-  category.textContent = [certificate.issuer, certificate.kind, certificate.theme].join(" · ");
-  const metadata = document.createElement("span");
-  const date = certificate.date ? formatter.format(new Date(certificate.date)) : "Data indisponível";
-  metadata.textContent = certificate.hours ? date + " · " + certificate.hours + " h" : date;
-  const proof = document.createElement(certificate.url ? "a" : "span");
-  proof.textContent = certificate.url ? "Ver comprovante" : "Comprovante não publicado";
-  if (certificate.url) {
-    proof.className = "certificate-btn catalog-proof";
-    proof.href = certificate.url;
-    const icon = document.createElement("span");
-    icon.textContent = "↗";
-    icon.setAttribute("aria-hidden", "true");
-    proof.append(icon);
-    proof.target = "_blank";
-    proof.rel = "noopener noreferrer";
-    proof.setAttribute("aria-label", "Ver comprovante de " + certificate.title);
+const status = document.getElementById('catalog-status');
+const collator = new Intl.Collator('pt-BR', { sensitivity: 'base' });
+const dateFormatter = new Intl.DateTimeFormat('pt-BR', { timeZone: 'UTC' });
+const numberFormatter = new Intl.NumberFormat('pt-BR', { maximumFractionDigits: 1 });
+const validDate = value => /^\d{4}-\d{2}-\d{2}$/.test(value || '') && !Number.isNaN(Date.parse(value));
+const groupBy = (items, key) => {
+  const groups = new Map();
+  for (const item of items) {
+    const label = key(item);
+    if (!groups.has(label)) groups.set(label, []);
+    groups.get(label).push(item);
   }
+  return [...groups].sort(([a], [b]) => collator.compare(a, b));
+};
+const element = (tag, text, className) => {
+  const node = document.createElement(tag);
+  if (text !== undefined) node.textContent = text;
+  if (className) node.className = className;
+  return node;
+};
+
+function certificateRow(certificate) {
+  const row = element('li', undefined, 'certificate-row');
   if (certificate.preview) {
-    const preview = document.createElement("img");
-    preview.className = "catalog-preview";
-    preview.src = certificate.preview;
-    preview.alt = "Prévia do comprovante de " + certificate.title;
-    preview.loading = "lazy";
-    preview.decoding = "async";
-    card.append(preview);
+    row.classList.add('has-preview');
+    const preview = element(certificate.url ? 'a' : 'span', undefined, 'certificate-thumbnail');
+    if (certificate.url) {
+      preview.href = certificate.url;
+      preview.target = '_blank';
+      preview.rel = 'noopener noreferrer';
+      preview.setAttribute('aria-label', 'Abrir certificado: ' + certificate.title);
+    }
+    const image = element('img');
+    image.src = certificate.preview;
+    image.alt = certificate.url ? '' : 'Prévia de ' + certificate.title;
+    image.width = 80;
+    image.height = 56;
+    image.loading = 'lazy';
+    image.decoding = 'async';
+    preview.append(image);
+    row.append(preview);
   }
-  card.append(title, category, metadata, proof);
-  return card;
+  row.append(element('span', certificate.title, 'certificate-name'));
+  row.append(element('span', certificate.issuer, 'certificate-issuer'));
+  const date = element(validDate(certificate.date) ? 'time' : 'span', validDate(certificate.date) ? dateFormatter.format(new Date(certificate.date)) : '—', 'certificate-date');
+  if (validDate(certificate.date)) date.dateTime = certificate.date;
+  else date.setAttribute('aria-label', 'Data não informada');
+  row.append(date);
+  if (certificate.url) {
+    const link = element('a', 'Credencial', 'certificate-link');
+    link.href = certificate.url;
+    link.target = '_blank';
+    link.rel = 'noopener noreferrer';
+    link.setAttribute('aria-label', 'Ver credencial: ' + certificate.title);
+    row.append(link);
+  }
+  return row;
+}
+
+function barChart(title, values, note, unit = '') {
+  const figure = element('figure');
+  figure.append(element('figcaption', title));
+  const list = element('ul', undefined, 'chart-bars');
+  const max = Math.max(...values.map(([, value]) => value), 1);
+  for (const [label, value] of values) {
+    const row = element('li');
+    row.append(element('span', label), element('span', numberFormatter.format(value) + unit));
+    const track = element('span', undefined, 'chart-track');
+    track.setAttribute('aria-hidden', 'true');
+    const fill = element('span', undefined, 'chart-fill');
+    fill.style.setProperty('--value', `${value / max * 100}%`);
+    track.append(fill);
+    row.append(track);
+    list.append(row);
+  }
+  figure.append(list);
+  if (note) figure.append(element('p', note, 'chart-note'));
+  document.getElementById('certificate-charts').append(figure);
+}
+
+function pieChart(title, values) {
+  const figure = element('figure');
+  figure.append(element('figcaption', title));
+  const layout = element('div', undefined, 'pie-layout');
+  const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+  svg.setAttribute('viewBox', '0 0 200 200');
+  svg.setAttribute('class', 'pie-chart');
+  svg.setAttribute('aria-hidden', 'true');
+  const total = values.reduce((sum, [, value]) => sum + value, 0);
+  const colors = ['#28656a', '#528984', '#7aaba1', '#a0c8b9', '#315361', '#647f90', '#939ea7', '#756b58', '#aa9874', '#596c52'];
+  const legend = element('ul', undefined, 'pie-legend');
+  let angle = -Math.PI / 2;
+  values.forEach(([label, value], index) => {
+    const end = angle + value / total * Math.PI * 2;
+    const path = document.createElementNS(svg.namespaceURI, 'path');
+    path.setAttribute('d', `M100 100 L${100 + 96 * Math.cos(angle)} ${100 + 96 * Math.sin(angle)} A96 96 0 ${end - angle > Math.PI ? 1 : 0} 1 ${100 + 96 * Math.cos(end)} ${100 + 96 * Math.sin(end)} Z`);
+    path.setAttribute('fill', colors[index % colors.length]);
+    path.setAttribute('stroke', 'var(--background)');
+    path.setAttribute('stroke-width', '1.5');
+    svg.append(path);
+    angle = end;
+    const row = element('li');
+    const swatch = element('span', undefined, 'pie-swatch');
+    swatch.style.backgroundColor = colors[index % colors.length];
+    swatch.setAttribute('aria-hidden', 'true');
+    row.append(swatch, element('span', label), element('span', `${value} · ${numberFormatter.format(value / total * 100)}%`));
+    legend.append(row);
+  });
+  layout.append(svg, legend);
+  figure.append(layout);
+  document.getElementById('certificate-charts').append(figure);
 }
 
 try {
-  const response = await fetch("certificados-data.json");
-  if (!response.ok) throw new Error("Catálogo indisponível");
+  const response = await fetch('certificados-data.json', { cache: 'no-store' });
+  if (!response.ok) throw new Error('Falha no carregamento');
   const certificates = await response.json();
-  const fields = ["issuer", "theme", "kind"];
-  for (const field of fields) {
-    const options = [...new Set(certificates.map((item) => item[field]))];
-    for (const value of options.sort(collator.compare)) {
-      filters.elements[field].add(new Option(value, value));
-    }
+  const areas = groupBy(certificates, item => item.theme || 'Outras áreas');
+  for (const [area, items] of areas) {
+    const section = element('details', undefined, 'area');
+    const summary = element('summary');
+    const heading = element('h2', area);
+    heading.append(element('span', `${items.length} ${items.length === 1 ? 'certificado' : 'certificados'}`, 'area-count'));
+    const list = element('ul', undefined, 'certificate-list');
+    items.sort((a, b) => (validDate(b.date) ? b.date : '').localeCompare(validDate(a.date) ? a.date : '') || collator.compare(a.title, b.title));
+    list.append(...items.map(certificateRow));
+    summary.append(heading);
+    section.append(summary, list);
+    document.getElementById('certificate-areas').append(section);
   }
-
-  const byTitle = (a, b) => collator.compare(a.title, b.title);
-  const compare = {
-    title: byTitle,
-    date: (a, b) => b.date.localeCompare(a.date) || byTitle(a, b),
-    hours: (a, b) => (b.hours ?? -1) - (a.hours ?? -1) || byTitle(a, b),
-    weight: (a, b) => order.indexOf(a.kind) - order.indexOf(b.kind) || compare.date(a, b),
-  };
-
-  function render() {
-    const values = new FormData(filters);
-    const query = normalize(values.get("query").trim());
-    const matching = certificates.filter((item) =>
-      fields.every((field) => !values.get(field) || values.get(field) === item[field]) &&
-      normalize([item.title, item.issuer, item.theme, item.kind].join(" ")).includes(query)
-    );
-    matching.sort(compare[values.get("sort")]);
-    results.replaceChildren(...matching.map(createCard));
-    initPreviewMotion(results);
-    status.textContent = matching.length
-      ? matching.length + " de " + certificates.length + " credenciais"
-      : "Nenhum certificado encontrado.";
+  pieChart('Certificados por área', areas.map(([area, items]) => [area, items.length]));
+  pieChart('Distribuição por instituição', groupBy(certificates, item => item.issuer).map(([issuer, items]) => [issuer, items.length]).sort((a, b) => b[1] - a[1]));
+  const dated = certificates.filter(item => validDate(item.date));
+  const years = groupBy(dated, item => item.date.slice(0, 4));
+  let cumulative = 0;
+  barChart('Evolução acumulada por ano', years.map(([year, items]) => [year, cumulative += items.length]), `${dated.length} certificados com data; ${certificates.length - dated.length} sem data não entram neste gráfico.`);
+  const withHours = certificates.filter(item => Number.isFinite(item.hours) && item.hours > 0);
+  if (withHours.length) {
+    barChart('Carga horária por área', groupBy(withHours, item => item.theme || 'Outras áreas').map(([area, items]) => [area, items.reduce((sum, item) => sum + item.hours, 0)]), `Soma das horas declaradas em ${withHours.length} registros. Formações e módulos podem ter conteúdo em comum.`, ' h');
   }
-
-  filters.addEventListener("input", render);
-  filters.addEventListener("change", () => {
-    results.getAnimations().forEach((animation) => animation.cancel());
-    if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      results.animate(
-        [{ opacity: 0.65, transform: "translateY(5px)" }, { opacity: 1, transform: "translateY(0)" }],
-        { duration: 180, easing: "ease-out" },
-      );
-    }
-  });
-  filters.addEventListener("reset", () => requestAnimationFrame(render));
-  filters.addEventListener("submit", (event) => event.preventDefault());
-  filters.hidden = false;
-  render();
+  document.querySelector('.charts-section').hidden = false;
+  status.hidden = true;
 } catch {
-  status.textContent = "Não foi possível carregar o catálogo.";
+  status.textContent = 'Não foi possível carregar os certificados. Atualize a página para tentar novamente.';
 }

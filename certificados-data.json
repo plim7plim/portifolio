@@ -50,14 +50,64 @@
     "preview": "assets/certificados/previews/certificadoalura-1.webp"
   },
   {
-    "title": "Inglês Britânico",
+    "title": "Clients and Colleagues · Inglês A2",
     "issuer": "British Council",
     "theme": "Idiomas",
-    "kind": "Formação",
-    "url": "assets/certificados/inglesBritanico.pdf",
-    "date": "",
-    "hours": 216,
+    "kind": "Curso",
+    "url": "assets/certificados/inglesBritanico.pdf#page=1",
+    "date": "2025-06-07",
+    "hours": 36,
     "preview": "assets/certificados/previews/inglesbritanico-1.webp"
+  },
+  {
+    "title": "A New Position · Inglês A2",
+    "issuer": "British Council",
+    "theme": "Idiomas",
+    "kind": "Curso",
+    "url": "assets/certificados/inglesBritanico.pdf#page=2",
+    "date": "2025-06-09",
+    "hours": 36,
+    "preview": "assets/certificados/previews/inglesbritanico-2.webp"
+  },
+  {
+    "title": "New Ideas and Opportunities · Inglês A2",
+    "issuer": "British Council",
+    "theme": "Idiomas",
+    "kind": "Curso",
+    "url": "assets/certificados/inglesBritanico.pdf#page=3",
+    "date": "2025-06-09",
+    "hours": 36,
+    "preview": "assets/certificados/previews/inglesbritanico-3.webp"
+  },
+  {
+    "title": "Leisure Activities · Inglês A2",
+    "issuer": "British Council",
+    "theme": "Idiomas",
+    "kind": "Curso",
+    "url": "assets/certificados/inglesBritanico.pdf#page=4",
+    "date": "2025-06-10",
+    "hours": 36,
+    "preview": "assets/certificados/previews/inglesbritanico-4.webp"
+  },
+  {
+    "title": "Travel and History · Inglês A2",
+    "issuer": "British Council",
+    "theme": "Idiomas",
+    "kind": "Curso",
+    "url": "assets/certificados/inglesBritanico.pdf#page=5",
+    "date": "2025-06-10",
+    "hours": 36,
+    "preview": "assets/certificados/previews/inglesbritanico-5.webp"
+  },
+  {
+    "title": "Daily Life · Inglês A2",
+    "issuer": "British Council",
+    "theme": "Idiomas",
+    "kind": "Curso",
+    "url": "assets/certificados/inglesBritanico.pdf#page=6",
+    "date": "2025-06-04",
+    "hours": 36,
+    "preview": "assets/certificados/previews/inglesbritanico-6.webp"
   },
   {
     "title": "Bootcamp backend",

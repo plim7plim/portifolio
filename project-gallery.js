@@ -1,4 +1,5 @@
 const galleries = {
+  sakfacil: ["sakfacil-dashboard.webp", "sakfacil-propostas.webp", "sakfacil-treinamentos.webp", "sakfacil-login.webp"],
   appUEG: [
     "mural-colegas-20261104.webp",
     "mural-perfil-20261104.webp",
