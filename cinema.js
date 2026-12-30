@@ -1,4 +1,4 @@
-import { t } from "./i18n.js?v=ranking2";
+import { t } from "./i18n.js?v=public1";
 
 const filmGrid = document.querySelector(".film-grid");
 let tickets = [...filmGrid.children].map(ticket => ticket.cloneNode(true));

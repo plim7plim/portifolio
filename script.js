@@ -1,6 +1,6 @@
 import { initPreviewMotion } from "./preview-motion.js";
 import { initProjectGalleries } from "./project-gallery.js?v=20261215-sak";
-import { initI18n, t } from "./i18n.js?v=ranking2";
+import { initI18n, t } from "./i18n.js?v=vinyl2";
 
 initI18n();
 initProjectGalleries(t);
@@ -88,9 +88,10 @@ new ResizeObserver(() => {
 }).observe(header);
 
 // The visitor wall is always visible and loads with the page.
-import("./guestbook.js?v=wall2")
+import("./guestbook.js?v=public1")
   .then(({ initGuestbook }) => initGuestbook(t))
   .catch(() => {
+    document.getElementById("song-status").textContent = t("rec.offline");
     document.getElementById("commentStatus").textContent = t("form.loadError");
   });
 
@@ -338,4 +339,6 @@ implementationDialog.addEventListener('click', (event) => {
 });
 implementationDialog.addEventListener('close', () => implementationTrigger?.focus({ preventScroll: true }));
 
-import("./cinema.js?v=ranking4");
+import("./cinema.js?v=public1");
+
+import("./spotify.js?v=vinyl2");
