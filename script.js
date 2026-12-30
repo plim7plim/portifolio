@@ -1,6 +1,6 @@
 import { initPreviewMotion } from "./preview-motion.js";
 import { initProjectGalleries } from "./project-gallery.js?v=20261215-sak";
-import { initI18n, t } from "./i18n.js?v=20261216-mobile-audit";
+import { initI18n, t } from "./i18n.js?v=ranking2";
 
 initI18n();
 initProjectGalleries(t);
@@ -88,7 +88,7 @@ new ResizeObserver(() => {
 }).observe(header);
 
 // The visitor wall is always visible and loads with the page.
-import("./guestbook.js")
+import("./guestbook.js?v=wall2")
   .then(({ initGuestbook }) => initGuestbook(t))
   .catch(() => {
     document.getElementById("commentStatus").textContent = t("form.loadError");
@@ -201,6 +201,8 @@ document.querySelectorAll('.project-route a').forEach((link) => {
   });
 });
 const portrait = document.querySelector('.hero-image');
+const modeButton = document.querySelector('.oikawa-label');
+modeButton.addEventListener('click', () => portrait.click());
 const oikawaParty = document.querySelector('.oikawa-party');
 let oikawaRevealed = false;
 const oikawaReducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
@@ -221,6 +223,7 @@ const oikawaEntranceObserver = new IntersectionObserver((entries, observer) => {
 
 
 function updatePortraitLabel() {
+  modeButton.setAttribute('aria-pressed', String(oikawaRevealed));
   portrait.setAttribute('aria-label', t(oikawaRevealed ? 'oikawa.more' : 'oikawa.show'));
 }
 portrait.addEventListener('click', () => {
@@ -334,3 +337,5 @@ implementationDialog.addEventListener('click', (event) => {
       || event.clientY < rect.top || event.clientY > rect.bottom) implementationDialog.close();
 });
 implementationDialog.addEventListener('close', () => implementationTrigger?.focus({ preventScroll: true }));
+
+import("./cinema.js?v=ranking4");

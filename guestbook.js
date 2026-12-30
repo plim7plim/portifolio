@@ -3,11 +3,7 @@ import {
   getFirestore,
   collection,
   addDoc,
-  getDocs,
-  query,
-  orderBy,
-  limit,
-  startAfter,
+  onSnapshot,
   serverTimestamp,
 } from "https://www.gstatic.com/firebasejs/12.1.0/firebase-firestore.js";
 const firebaseConfig = {
@@ -26,10 +22,6 @@ export function initGuestbook(t) {
   const send = document.getElementById("enviar");
   const status = document.getElementById("commentStatus");
   const container = document.getElementById("comentarios");
-  const more = document.getElementById("loadMoreComments");
-  const pageSize = 6;
-  let cursor = null;
-  let loading = false;
   let statusKey = "";
   function setStatus(key) {
     statusKey = key;
@@ -37,48 +29,34 @@ export function initGuestbook(t) {
   }
   document.addEventListener("i18n:change", () => setStatus(statusKey));
 
-  async function loadComments(reset = true) {
-    if (loading) return;
-    loading = true;
-    more.disabled = true;
-    try {
-      const constraints = [orderBy("data", "desc")];
-      if (!reset && cursor) constraints.push(startAfter(cursor));
-      constraints.push(limit(pageSize));
-      const snapshot = await getDocs(
-        query(collection(db, "comentarios"), ...constraints),
+  // Sorting locally keeps legacy entries without a timestamp in the wall.
+  const comments = collection(db, "comentarios");
+  setStatus("form.loading");
+  onSnapshot(
+    comments,
+    (snapshot) => {
+      const entries = snapshot.docs.map((doc) =>
+        doc.data({ serverTimestamps: "estimate" }),
       );
+      const time = (entry) => entry.data?.toMillis?.() ?? 0;
+      entries.sort((a, b) => time(b) - time(a));
       const fragment = document.createDocumentFragment();
-      snapshot.forEach((doc) => {
-        const comment = doc.data();
+      entries.forEach((comment) => {
         const card = document.createElement("div");
         card.className = "comentario";
         const name = document.createElement("h3");
         const message = document.createElement("p");
         name.textContent = comment.nome;
+        name.dataset.initial = Array.from(String(comment.nome || "").trim())[0] || "•";
         message.textContent = comment.mensagem;
         card.append(name, message);
         fragment.append(card);
       });
-      if (reset) container.replaceChildren(fragment);
-      else container.append(fragment);
-      cursor = snapshot.docs.at(-1) || cursor;
-      more.hidden = snapshot.size < pageSize;
-    } finally {
-      loading = false;
-      more.disabled = false;
-    }
-  }
-
-  more.addEventListener("click", async () => {
-    setStatus("form.loading");
-    try {
-      await loadComments(false);
-      setStatus("");
-    } catch {
-      setStatus("form.loadError");
-    }
-  });
+      container.replaceChildren(fragment);
+      if (statusKey === "form.loading") setStatus("");
+    },
+    () => setStatus("form.loadError"),
+  );
 
   send.addEventListener("click", async () => {
     const name = document.getElementById("nome");
@@ -95,7 +73,7 @@ export function initGuestbook(t) {
     send.disabled = true;
     setStatus("form.sending");
     try {
-      await addDoc(collection(db, "comentarios"), {
+      await addDoc(comments, {
         nome: name.value.trim(),
         mensagem: message.value.trim(),
         data: serverTimestamp(),
@@ -103,15 +81,10 @@ export function initGuestbook(t) {
       name.value = "";
       message.value = "";
       setStatus("form.sent");
-      await loadComments().catch(() => {});
     } catch {
       setStatus("form.sendError");
     } finally {
       send.disabled = false;
     }
   });
-  setStatus("form.loading");
-  loadComments()
-    .then(() => setStatus(""))
-    .catch(() => setStatus("form.loadError"));
 }

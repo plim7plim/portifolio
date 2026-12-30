@@ -5,9 +5,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta
       name="description"
-      content="Portfólio de Plínio Peixoto, Desenvolvedor Full Stack Júnior Projetos com Java, APIs e aplicações web, experiência profissional e formação."
+      content="Portfólio de Plínio Peixoto, Desenvolvedor Full Stack Júnior na Blu Promotora. Projetos com JavaScript, PHP e Java, estudos em AWS, Azure e IA."
     />
-    <meta name="theme-color" content="#e5efe9" />
+    <meta name="theme-color" content="#f4fcfa" />
     <link rel="canonical" href="https://www.plinioportifolio.xyz/" />
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="pt_BR" />
@@ -36,7 +36,7 @@
 
     <title>Plínio Peixoto | Desenvolvedor Full Stack Júnior</title>
 
-    <link rel="stylesheet" href="style.css?v=20261216-mobile-audit" />
+    <link rel="stylesheet" href="style.css?v=ranking2" />
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -50,7 +50,7 @@
       href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
     />
 
-    <link rel="icon" type="image/x-icon" href="/favicon.ico" />
+    <link rel="icon" type="image/svg+xml" href="assets/favicon-oikawa.svg" />
 
     <script>
       window.va =
@@ -84,7 +84,7 @@
     </div>
 
     <header>
-      <div class="logo">PP</div>
+      <div class="logo"><img src="assets/favicon-oikawa.svg" width="32" height="32" alt="">PP</div>
 
       <nav id="menu">
         <a href="#home" data-i18n="nav.home">Home</a>
@@ -93,6 +93,7 @@
         <a href="#projects" data-i18n="nav.projects">Projetos</a>
         <a href="#cursos" data-i18n="nav.courses">Formação</a>
         <a href="#socials" data-i18n="nav.socials">Contato</a>
+        <a href="#guestbook" data-i18n="nav.wall">Mural</a>
       </nav>
 
       <div class="header-actions">
@@ -184,18 +185,14 @@
       <section id="home" class="hero">
         <div class="hero-text">
           <div class="hero-greeting">
-            <img src="assets/favicon-oikawa.svg" alt="" width="36" height="36" />
-            <span data-i18n="hero.greeting">Olá!</span>
+            <span class="place-dot" aria-hidden="true"></span><span data-i18n="hero.greeting">Itaberaí · Goiás, Brasil</span>
           </div>
 
           <h1>Plínio <span>Peixoto</span></h1>
 
           <h2 data-i18n="hero.role">Desenvolvedor Full Stack Júnior</h2>
 
-          <p data-i18n="hero.tagline">
-            Desenvolvo e mantenho interfaces web na Blu Promotora.
-            Meus projetos conectam JavaScript, PHP e bancos de dados.
-          </p>
+          <p data-i18n="hero.tagline">Na Blu Promotora, desenvolvo interfaces web. No Sák Fácil, conectei o portal de parceiros a uma API em PHP e MySQL para acompanhar propostas e comissões.</p>
 
           <div class="buttons">
             <a href="#projects" class="btn" data-i18n="hero.ctaProjects"
@@ -210,6 +207,8 @@
               Ver currículo
             </a>
           </div>
+          <a class="study-link" href="#estudos"><span data-i18n="study.short">Estudando AWS, Azure e IA</span> <span aria-hidden="true">↘</span></a>
+
         </div>
 
         <div class="hero-portrait">
@@ -235,10 +234,25 @@
               class="hero-image-hover"
             />
           </button>
-          <span class="portrait-hint">
-            <span data-i18n="hero.photoHint">dá um cliquezinho aqui :)</span>
-            <span class="portrait-hint-arrow" aria-hidden="true">↑</span>
-          </span>
+          <div class="jersey" aria-hidden="true">
+            <span>青葉城西</span>
+            <b>1</b>
+          </div>
+          <svg class="match-ball" aria-hidden="true" viewBox="0 0 100 100">
+            <circle cx="50" cy="50" r="47" fill="#fcfffb"/>
+            <g stroke="#103e48" stroke-width="2.4" fill="none" stroke-linejoin="round">
+              <circle cx="50" cy="50" r="46"/>
+              <g id="panel">
+                <path d="M50 50 Q36 25 54 4 Q65 5 75 11 Q53 22 50 50Z" fill="#58d6cb"/>
+                <path d="M50 50 Q55 20 75 11 Q84 17 90 27 Q68 27 50 50Z"/>
+              </g>
+              <use href="#panel" transform="rotate(120 50 50)"/>
+              <use href="#panel" transform="rotate(240 50 50)"/>
+            </g>
+          </svg>
+          <button type="button" class="oikawa-label">
+            <span data-i18n="hero.photoHint">dá um cliquezinho aqui :)</span> <span aria-hidden="true">↗</span>
+          </button>
         </div>
       </section>
 
@@ -246,22 +260,11 @@
         <div class="about-text">
           <h2 data-i18n="about.title">Sobre Mim</h2>
 
-          <p data-i18n="about.p1">
-            Sou <strong>Plínio Peixoto dos Santos</strong> e estudo programação
-            desde os 17 anos. Desenvolvo interfaces web e mantenho projetos de
-            aplicações e APIs disponíveis neste portfólio.
-          </p>
+          <p data-i18n="about.p1">Sou <strong>Plínio Peixoto dos Santos</strong>, de Itaberaí, Goiás. Comecei a programar aos 17 anos. Na UEG, criei o Arquivo 7, um jogo de investigação para receber os calouros.</p>
 
-          <p data-i18n="about.p2">
-            Atualmente curso <strong>Engenharia de Software</strong> e
-            <strong>Sistemas para Internet</strong>, trabalho como
-            <strong>Desenvolvedor Full Stack Júnior</strong>
-          </p>
+          <p data-i18n="about.p2">Curso <strong>Engenharia de Software</strong> na UniCesumar e <strong>Sistemas para Internet</strong> na UEG. Em um dos meus projetos com Java e Spring Boot, uso Loki e Prometheus para investigar o comportamento de uma API.</p>
 
-          <p data-i18n="about.p3">
-            Atualmente também estudo francês, ampliando minha formação e
-            comunicação.
-          </p>
+          <p data-i18n="about.p3">Hoje estudo segurança na AWS, serviços do Azure e agentes de IA. Também estudo francês.</p>
 
         </div>
 
@@ -1817,6 +1820,26 @@
 
       <section id="cursos" class="courses">
         <h2 data-i18n="courses.title">Formação</h2>
+        <div id="estudos">
+          <h3 data-i18n="study.heading">O que estou estudando</h3>
+          <div class="study-grid">
+            <article>
+              <i class="fa-solid fa-shield-halved" aria-hidden="true"></i>
+              <h4 data-i18n="study.title0">Segurança na AWS</h4>
+              <p data-i18n="study.desc0">Estudo como definir permissões com IAM, detectar ameaças com GuardDuty e gerenciar chaves com KMS.</p>
+            </article>
+            <article>
+              <i class="fa-solid fa-cloud" aria-hidden="true"></i>
+              <h4 data-i18n="study.title1">Azure · AI-200</h4>
+              <p data-i18n="study.desc1">Na preparação para o AI-200, explorei contêineres no AKS, mensageria, Azure Functions e observabilidade.</p>
+            </article>
+            <article>
+              <i class="fa-solid fa-diagram-project" aria-hidden="true"></i>
+              <h4 data-i18n="study.title2">Agentes de IA</h4>
+              <p data-i18n="study.desc2">Estudo como agentes de inteligência artificial podem ajudar a organizar tarefas e apoiar o desenvolvimento de software.</p>
+            </article>
+          </div>
+        </div>
         <div class="education-grid">
           <article
             id="evidence-course-0"
@@ -2880,6 +2903,235 @@
         </section>
       </section>
 
+      <section id="cinema" aria-labelledby="cinema-heading">
+        <div class="film-head">
+          <div>
+            <a class="film-profile" href="https://letterboxd.com/vibeplin/" target="_blank" rel="noopener noreferrer">
+              <i aria-hidden="true"></i> Letterboxd · @vibeplin ↗
+            </a>
+            <h2 id="cinema-heading" data-i18n="film.title">assisti e agora vocês vão ter que me ouvir kkkkk</h2>
+          </div>
+        </div>
+        <div class="diary-overview">
+          <div id="latest-film"></div>
+          <aside class="taste">
+            <h3 data-i18n="film.taste">Meu gosto é duvidoso?</h3>
+            <div class="rating-summary"><b></b><span data-i18n="film.average">de 5 estrelas</span></div>
+            <div class="rating-bars"></div>
+            <p class="film-note"><span class="rating-count"></span> <span data-i18n="film.note">avaliações do meu diário no Letterboxd.</span></p>
+          </aside>
+        </div>
+        <div class="diary-tools" id="cinema-absoluto">
+          <div class="film-filter" id="maiores-notas">
+            <button aria-pressed="true" data-i18n="film.recent">Recentes</button>
+            <button aria-pressed="false" data-i18n="film.best">Maiores notas</button>
+            <button aria-pressed="false" data-i18n="film.perfect">Cinema absoluto</button>
+            <button aria-pressed="false" data-i18n="film.ouch">Perdi meu tempo</button>
+            <button aria-pressed="false" data-i18n="film.all">Todas</button>
+          </div>
+        </div>
+        <div id="todas" hidden>
+          <input type="search" aria-label="Buscar por título" data-i18n-aria="film.search" placeholder="Buscar por título" data-i18n-placeholder="film.search">
+          <output aria-live="polite"></output>
+        </div>
+        <p id="film-empty" hidden data-i18n="film.empty">Nenhum registro encontrado.</p>
+        <div class="ranking-controls" hidden>
+          <span>★★★★★ <small>· 4½ – 5</small></span>
+          <span class="ranking-position"></span>
+          <button class="ranking-play" aria-controls="film-list"></button>
+          <button aria-controls="film-list" aria-label="Anterior" data-i18n-aria="film.prev">←</button>
+          <button aria-controls="film-list" aria-label="Próximo" data-i18n-aria="film.next">→</button>
+        </div>
+        <div class="film-grid" id="film-list" aria-live="polite">
+            <article class="ticket" data-watched="2026-12-29" data-score="4">
+              <a href="https://letterboxd.com/vibeplin/film/sonny-boy-2021/" target="_blank" rel="noopener noreferrer">
+              <img loading="lazy" src="https://a.ltrbxd.com/resized/film-poster/7/6/2/2/2/7/762227-sonny-boy-0-600-0-900-crop.jpg?v=b09495b146" width="600" height="900" alt="">
+              <strong>Sonny Boy</strong>
+              </a>
+              <p class="excerpt">O começo é meio lento e chato, como o de tantas obras voltadas ao psicológico. Não que seja ruim.
+
+Antes de tudo, o mais importante: O EPISÓDIO 8.
+
+O contraste entre Yamabiko e o protagonista é incrível. Se você olhar com atenção, percebe que aquele cachorro, que vagou por cinco mil anos naquele universo, representa justamente aquilo que Nagara poderia se tornar caso não conseguisse superar suas próprias emoções. O episódio, que praticamente funciona como um curta-metragem independente, é impecável.
+
+Mas o que torna Sonny Boy interessante é justamente a maneira como a história segue seu próprio fluxo, explorando temas de transição, como a saída da adolescência e a entrada na vida adulta.
+
+Por fim, o protagonista decide voltar. Mesmo sabendo que deixaria para trás um universo infinito, mesmo sabendo que abriria mão de tudo aquilo que poderia ser, decide voltar para viver uma — e me perdoem — vida medíocre.
+
+Mas essa é sua escolha. Talvez sua primeira escolha verdadeiramente consciente:
+
+Querer viver
+E bom pra fechar com uma reflexão 
+
+A partir do momento que eu escolho meu próprio caminho eu faço minha vida acontecer :)</p>
+              <button type="button" aria-haspopup="dialog" data-i18n="film.read">Ler resenha</button>
+              <template>O começo é meio lento e chato, como o de tantas obras voltadas ao psicológico. Não que seja ruim.
+
+Antes de tudo, o mais importante: O EPISÓDIO 8.
+
+O contraste entre Yamabiko e o protagonista é incrível. Se você olhar com atenção, percebe que aquele cachorro, que vagou por cinco mil anos naquele universo, representa justamente aquilo que Nagara poderia se tornar caso não conseguisse superar suas próprias emoções. O episódio, que praticamente funciona como um curta-metragem independente, é impecável.
+
+Mas o que torna Sonny Boy interessante é justamente a maneira como a história segue seu próprio fluxo, explorando temas de transição, como a saída da adolescência e a entrada na vida adulta.
+
+Por fim, o protagonista decide voltar. Mesmo sabendo que deixaria para trás um universo infinito, mesmo sabendo que abriria mão de tudo aquilo que poderia ser, decide voltar para viver uma — e me perdoem — vida medíocre.
+
+Mas essa é sua escolha. Talvez sua primeira escolha verdadeiramente consciente:
+
+Querer viver
+E bom pra fechar com uma reflexão 
+
+A partir do momento que eu escolho meu próprio caminho eu faço minha vida acontecer :)</template>
+              <span class="stub"><span aria-label="4/5">★★★★</span><small>2021</small></span>
+            </article>
+            <article class="ticket" data-watched="2026-12-28" data-score="2.5">
+              <a href="https://letterboxd.com/vibeplin/film/the-big-family-the-movie/" target="_blank" rel="noopener noreferrer">
+              <img loading="lazy" src="https://a.ltrbxd.com/resized/film-poster/1/0/0/2/0/10020-the-big-family-the-movie-0-600-0-900-crop.jpg?v=7dae62e0ca" width="600" height="900" alt="">
+              <strong>The Big Family: The Movie</strong>
+              </a>
+              <p class="excerpt">Não acredito que isso tá aqui KKKKKKKKKKKKKK</p>
+              <button type="button" aria-haspopup="dialog" data-i18n="film.read">Ler resenha</button>
+              <template>Não acredito que isso tá aqui KKKKKKKKKKKKKK</template>
+              <span class="stub"><span aria-label="2.5/5">★★½</span><small>2007</small></span>
+            </article>
+            <article class="ticket" data-watched="2026-12-23" data-score="3.5">
+              <a href="https://letterboxd.com/vibeplin/film/shang-chi-and-the-legend-of-the-ten-rings/" target="_blank" rel="noopener noreferrer">
+              <img loading="lazy" src="https://a.ltrbxd.com/resized/film-poster/4/9/4/9/6/9/494969-shang-chi-and-the-legend-of-the-ten-rings-0-600-0-900-crop.jpg?v=49ce6b6893" width="600" height="900" alt="">
+              <strong>Shang-Chi and the Legend of the Ten Rings</strong>
+              </a>
+              <p class="excerpt">為什麼要翻譯這個？</p>
+              <button type="button" aria-haspopup="dialog" data-i18n="film.read">Ler resenha</button>
+              <template>為什麼要翻譯這個？</template>
+              <span class="stub"><span aria-label="3.5/5">★★★½</span><small>2021</small></span>
+            </article>
+            <article class="ticket" data-watched="2026-12-21" data-score="4.5">
+              <a href="https://letterboxd.com/vibeplin/film/dune-part-three/" target="_blank" rel="noopener noreferrer">
+              <img loading="lazy" src="https://a.ltrbxd.com/resized/film-poster/1/0/5/7/4/6/1/1057461-dune-part-three-0-600-0-900-crop.jpg?v=f577c5b9e7" width="600" height="900" alt="">
+              <strong>Dune: Part Three</strong>
+              </a>
+              <p class="excerpt">Sem palavras….</p>
+              <button type="button" aria-haspopup="dialog" data-i18n="film.read">Ler resenha</button>
+              <template>Sem palavras….</template>
+              <span class="stub"><span aria-label="4.5/5">★★★★½</span><small>2026</small></span>
+            </article>
+            <article class="ticket" data-watched="2026-12-19" data-score="3.5" hidden>
+              <a href="https://letterboxd.com/vibeplin/film/avengers-doomsday/" target="_blank" rel="noopener noreferrer">
+              <img loading="lazy" src="https://a.ltrbxd.com/resized/film-poster/9/0/3/8/8/9/903889-avengers-doomsday-0-600-0-900-crop.jpg?v=200498b411" width="600" height="900" alt="">
+              <strong>Avengers: Doomsday</strong>
+              </a>
+              <p class="excerpt">Cumpre com o que precisa cumprir, mas assim 
+Eu nem tenho como apontar um protagonista ou uma linha de história nesse filme</p>
+              <button type="button" aria-haspopup="dialog" data-i18n="film.read">Ler resenha</button>
+              <template>Cumpre com o que precisa cumprir, mas assim 
+Eu nem tenho como apontar um protagonista ou uma linha de história nesse filme</template>
+              <span class="stub"><span aria-label="3.5/5">★★★½</span><small>2026</small></span>
+            </article>
+            <article class="ticket" data-watched="2026-12-11" data-score="5" hidden>
+              <a href="https://letterboxd.com/vibeplin/film/insomniacs-after-school-2023/" target="_blank" rel="noopener noreferrer">
+              <img loading="lazy" src="https://a.ltrbxd.com/resized/film-poster/1/0/3/4/8/1/9/1034819-insomniacs-after-school-0-600-0-900-crop.jpg?v=bf569a974d" width="600" height="900" alt="">
+              <strong>Insomniacs After School</strong>
+              </a>
+              <p class="excerpt">Fazia tempo que eu procurava algo assim
+
+Tudo começou com um simples: “Chat, me dê uma lista de animes parecidos com Call of the Night”
+
+Comecei com uma certa expectativa por causa disso, e o anime realmente conseguiu atendê-la
+
+Os personagens são interessantes, a obra não precisa te forçar a gostar deles e as duas tramas principais se complementam de maneira muito natural
+
+O despertar do interesse pela fotografia astronômica é muitoooo legal. Me remete à infância, quando eu tentava identificar as constelações no céu. De certa forma, foi bonito revisitar essas memórias através de um anime
+
+É uma obra que transmite uma sensação de conforto e nostalgia muito particular
+
+Aguardo ansiosamente uma segunda temporada</p>
+              <button type="button" aria-haspopup="dialog" data-i18n="film.read">Ler resenha</button>
+              <template>Fazia tempo que eu procurava algo assim
+
+Tudo começou com um simples: “Chat, me dê uma lista de animes parecidos com Call of the Night”
+
+Comecei com uma certa expectativa por causa disso, e o anime realmente conseguiu atendê-la
+
+Os personagens são interessantes, a obra não precisa te forçar a gostar deles e as duas tramas principais se complementam de maneira muito natural
+
+O despertar do interesse pela fotografia astronômica é muitoooo legal. Me remete à infância, quando eu tentava identificar as constelações no céu. De certa forma, foi bonito revisitar essas memórias através de um anime
+
+É uma obra que transmite uma sensação de conforto e nostalgia muito particular
+
+Aguardo ansiosamente uma segunda temporada</template>
+              <span class="stub"><span aria-label="5/5">★★★★★</span><small>2023</small></span>
+            </article>
+            <article class="ticket" data-watched="2026-12-06" data-score="2" hidden>
+              <a href="https://letterboxd.com/vibeplin/film/the-hunchback-soul-of-paris/" target="_blank" rel="noopener noreferrer">
+              <img loading="lazy" src="https://a.ltrbxd.com/resized/film-poster/1/3/5/7/5/5/9/1357559-the-hunchback-soul-of-paris-0-600-0-900-crop.jpg?v=5848b9a856" width="600" height="900" alt="">
+              <strong>The Hunchback, Soul of Paris</strong>
+              </a>
+              <p class="excerpt">Tiraram as gárgulas 
+
+Pegaram a história e jogaram ela pra PQP 
+Estragaram minha infância 
+Parabéns 👏👏👏👏</p>
+              <button type="button" aria-haspopup="dialog" data-i18n="film.read">Ler resenha</button>
+              <template>Tiraram as gárgulas 
+
+Pegaram a história e jogaram ela pra PQP 
+Estragaram minha infância 
+Parabéns 👏👏👏👏</template>
+              <span class="stub"><span aria-label="2/5">★★</span><small>2026</small></span>
+            </article>
+            <article class="ticket" data-watched="2026-11-29" data-score="4" hidden>
+              <a href="https://letterboxd.com/vibeplin/film/the-hunger-games-sunrise-on-the-reaping/" target="_blank" rel="noopener noreferrer">
+              <img loading="lazy" src="https://a.ltrbxd.com/resized/film-poster/1/1/8/2/6/9/2/1182692-the-hunger-games-sunrise-on-the-reaping-0-600-0-900-crop.jpg?v=91001efc76" width="600" height="900" alt="">
+              <strong>The Hunger Games: Sunrise on the Reaping</strong>
+              </a>
+              <p class="excerpt" data-i18n="film.spoiler">Contém spoilers</p>
+              <button type="button" aria-haspopup="dialog" data-i18n="film.read">Ler resenha</button>
+              <template>Menininha 
+Apostador 
+Menininha 
+O amigo do outro distrito 
+A loira e ele tem mais química me perdoem 
+Que POSIÇÃO PRA COLOCAR UMA JAQUET É ESSA? 
+Mataram a loira ? A não 
+Que explosão foda do caralho 
+A família tbm 
+A mulher 
+O SNOW É UM TREMENDO DE UM FILHA DA PUTA CARALHO</template>
+              <span class="stub"><span aria-label="4/5">★★★★</span><small>2026</small></span>
+            </article>
+            <article class="ticket" data-watched="2026-11-25" data-score="3" hidden>
+              <a href="https://letterboxd.com/vibeplin/film/lupin-2021-1/" target="_blank" rel="noopener noreferrer">
+              <img loading="lazy" src="https://a.ltrbxd.com/resized/film-poster/7/3/1/2/3/5/731235-lupin-0-600-0-900-crop.jpg?v=b3924e6152" width="600" height="900" alt="">
+              <strong>Lupin</strong>
+              </a>
+              <p class="excerpt">Legal 
+A dublagem é perfeita
+
+QUE QUARTA TEMPORADA VIAJADA É ESSA CARAlLHO?</p>
+              <button type="button" aria-haspopup="dialog" data-i18n="film.read">Ler resenha</button>
+              <template>Legal 
+A dublagem é perfeita
+
+QUE QUARTA TEMPORADA VIAJADA É ESSA CARAlLHO?</template>
+              <span class="stub"><span aria-label="3/5">★★★</span><small>2021</small></span>
+            </article>
+            <article class="ticket" data-watched="2026-11-14" data-score="1.5" hidden>
+              <a href="https://letterboxd.com/vibeplin/film/apocalypse-z-new-world/" target="_blank" rel="noopener noreferrer">
+              <img loading="lazy" src="https://a.ltrbxd.com/resized/film-poster/1/3/8/4/0/4/1/1384041-apocalypse-z-new-world-0-600-0-900-crop.jpg?v=c3ca8a8939" width="600" height="900" alt="">
+              <strong>Apocalypse Z: New World</strong>
+              </a>
+              <p class="excerpt">Que bosta</p>
+              <button type="button" aria-haspopup="dialog" data-i18n="film.read">Ler resenha</button>
+              <template>Que bosta</template>
+              <span class="stub"><span aria-label="1.5/5">★½</span><small>2026</small></span>
+            </article>
+        </div>
+        <dialog id="review" aria-labelledby="review-title">
+          <form method="dialog"><button data-i18n="film.close">Fechar</button></form>
+          <h3 id="review-title"></h3>
+          <p dir="auto"></p>
+          <a target="_blank" rel="noopener noreferrer">Letterboxd ↗</a>
+        </dialog>
+      </section>
+
       <section id="socials" class="socials">
         <div class="social-title">
           <h2 data-i18n="socials.title">Vamos nos conectar?</h2>
@@ -2903,7 +3155,7 @@
 
             <span data-i18n="socials.github">Projetos e Repositórios</span> </a
           ><a
-            href="https://www.linkedin.com/in/plínio-peixoto"
+            href="https://www.linkedin.com/in/plinio-peixoto"
             target="_blank"
             rel="noopener noreferrer"
             class="social-card"
@@ -2961,7 +3213,7 @@
               rel="noopener noreferrer"
               class="social-card"
             >
-              <i class="fa-solid fa-book-open"></i>
+              <i class="fa-solid fa-film"></i>
 
               <h3>Letterboxd</h3>
 
@@ -3042,14 +3294,6 @@
             data-i18n-aria="audit.comments"
             aria-live="polite"
           ></div>
-          <button
-            id="loadMoreComments"
-            class="btn secondary"
-            hidden
-            data-i18n="guestbook.more"
-          >
-            Carregar mais comentários
-          </button>
         </div>
       </section>
     </main>
@@ -3062,6 +3306,6 @@
       <button class="btn oikawa-close" type="button" data-i18n="oikawa.close">Fechar fotos</button>
       <a class="oikawa-source" href="https://www.touchthedream.jp/aobajohsai" target="_blank" rel="noopener noreferrer" data-i18n="oikawa.source">Arte adicional · Haikyu!! Touch the Dream</a>
     </div>
-    <script type="module" src="script.js?v=20261216-mobile-audit"></script>
+    <script type="module" src="script.js?v=ranking4"></script>
   </body>
 </html>
