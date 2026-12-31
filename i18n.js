@@ -10,6 +10,13 @@ const STORAGE_KEY = "idioma";
 
 const textos = {
   pt: {
+    "nav.fun": "Diversão :)",
+    "fun.eyebrow": "Além do código",
+    "fun.title": "Diversão :)",
+    "fun.description": "Filmes, música e o que eu gosto de fazer quando não estou programando. Pode entrar, escolher uma playlist e discordar das minhas notas.",
+    "fun.navigation": "Explorar diversão",
+    "fun.cinema": "Meu cinema",
+    "fun.music": "Minha trilha sonora",
     "rec.title": "Me recomenda uma música",
     "rec.intro": "Meu gosto musical é impecável, mas pode tentar melhorar ele kkkkk",
     "rec.name": "Seu nome ou apelido",
@@ -388,6 +395,13 @@ const textos = {
     "dioCyber.groupAI": "IA e agentes · 7",
   },
   fr: {
+    "nav.fun": "Détente :)",
+    "fun.eyebrow": "Au-delà du code",
+    "fun.title": "Détente :)",
+    "fun.description": "Films, musique et ce que j’aime faire quand je ne programme pas. Entrez, choisissez une playlist et contestez mes notes.",
+    "fun.navigation": "Explorer les loisirs",
+    "fun.cinema": "Mon cinéma",
+    "fun.music": "Ma bande-son",
     "rec.title": "Tu me conseilles un morceau ?",
     "rec.intro": "Mes goûts musicaux sont parfaits, mais tu peux toujours essayer de les améliorer mdr",
     "rec.name": "Ton prénom ou pseudo",

@@ -3551,3 +3551,18 @@ header .logo { display: flex; align-items: center; gap: 8px; }
 @media (min-width: 901px) {
   .film-grid.ranked.with-picks { gap: 16px; }
 }
+
+/* Music, cinema and personal interests share one navigation destination. */
+main > .fun-section { padding-block: 0; border-top: 1px solid var(--card-border); }
+.fun-intro { padding-block: var(--section-space); }
+.fun-eyebrow { color: var(--primary); font-size: .8rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+.fun-intro h2 { margin: 10px 0 16px; font-size: clamp(32px, 5vw, 52px); line-height: 1.15; letter-spacing: -.04em; }
+.fun-intro > p { max-width: 64ch; color: var(--text2); font-size: 1rem; line-height: 1.8; }
+.fun-intro .personal-links { margin-top: 28px; }
+.fun-intro .fun-shortcuts { display: flex; position: static; flex-wrap: wrap; gap: 12px; width: auto; padding: 0; margin-top: 24px; background: transparent; border: 0; box-shadow: none; }
+.fun-shortcuts a { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 46px; padding: 10px 18px; border: 1px solid var(--card-border); border-radius: 12px; background: var(--surface); color: var(--text); font-size: .9rem; text-decoration: none; }
+.fun-shortcuts a::after { display: none; }
+.fun-shortcuts a:hover { border-color: var(--primary); color: var(--primary); }
+.fun-section > section { min-width: 0; position: relative; }
+.fun-section > #spotify { padding-top: var(--section-space); }
+@media (max-width: 560px) { .fun-shortcuts a { flex: 1 1 160px; } }
