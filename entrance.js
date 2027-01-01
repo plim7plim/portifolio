@@ -33,9 +33,14 @@
 
   const photos = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 23, 24, 26, 27, 28, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52];
   const collage = intro.querySelector('.court-entrance__photos');
-  const columns = 7;
+  const mobile = matchMedia('(max-width: 600px)').matches;
+  const columns = mobile ? 8 : 7;
+  const square = (innerWidth - 28) / columns;
+  const photoCount = mobile
+    ? columns * Math.ceil((Math.max(innerHeight, screen.height) + 100) / (square + 4))
+    : photos.length;
   const readyImages = [];
-  photos.forEach((photo, index) => {
+  Array.from({length: photoCount}, (_, index) => photos[index % photos.length]).forEach((photo, index) => {
     const image = new Image();
     readyImages.push(new Promise(resolve => {
       image.onload = () => { image.classList.add('is-ready'); resolve(); };

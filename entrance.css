@@ -155,20 +155,19 @@
     --photo-entry-y: 38px;
   }
   .court-entrance__photos {
-    --square: clamp(32px, 11vw, 44px);
-    inset: auto;
-    top: 48%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    width: max-content;
-    height: max-content;
-    grid-template-columns: repeat(7, var(--square));
-    grid-template-rows: repeat(7, var(--square));
-    gap: 6px;
+    --square: calc((100vw - 28px) / 8);
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+    grid-template-rows: none;
+    grid-auto-rows: var(--square);
+    align-content: start;
+    gap: 4px;
   }
   .court-entrance__photos img {
     display: block;
-    width: var(--square);
+    width: 100%;
     height: var(--square);
     max-width: none;
     max-height: none;
