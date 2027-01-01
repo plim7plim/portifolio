@@ -1,0 +1,140 @@
+.court-entrance {
+  position: fixed;
+  inset: 0;
+  z-index: 1200;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  color: #f4fffc;
+  background: #073b45;
+  animation: court-reveal 3.8s cubic-bezier(.65, 0, .25, 1) both;
+}
+.court-entrance__photos {
+  position: absolute;
+  inset: -3%;
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  grid-template-rows: repeat(7, minmax(0, 1fr));
+  gap: clamp(4px, 1vw, 12px);
+}
+.court-entrance__photos img {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  object-fit: cover;
+  border: 3px solid #dcfff2;
+  border-radius: 5px;
+  box-shadow: 0 4px 12px #00191e66;
+  transform-origin: center bottom;
+  animation: court-photo 1000ms var(--photo-delay) both;
+}
+.court-entrance::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(ellipse at center, #073b4599, #073b4522 70%), linear-gradient(#073b45b3, transparent 40%, #073b45b3);
+}
+.court-entrance__identity,
+.court-entrance__serve,
+.court-entrance__caption { z-index: 2; text-shadow: 0 2px 12px #00191e; }
+.court-entrance__lines {
+  position: absolute;
+  inset: 8%;
+  border: 1px solid #84eddb55;
+  transform: skewY(-8deg) scale(1.2);
+  background: linear-gradient(90deg, transparent calc(50% - 1px), #84eddb33 50%, transparent calc(50% + 1px));
+}
+.court-entrance__identity {
+  position: absolute;
+  top: 11%;
+  display: grid;
+  justify-items: center;
+  gap: .35rem;
+  font: 600 .7rem/1.4 'Space Grotesk', sans-serif;
+  letter-spacing: .2em;
+  color: #a1f4e2;
+}
+.court-entrance__identity strong {
+  color: #a1f4e2;
+  font-size: clamp(2.5rem, 8vw, 4rem);
+  line-height: 1;
+  letter-spacing: 0;
+}
+.court-entrance__serve {
+  width: clamp(100px, 24vw, 185px);
+  position: relative;
+  animation: court-serve 3.8s both;
+}
+.court-entrance__serve svg {
+  display: block;
+  width: 100%;
+  filter: drop-shadow(0 16px 20px #00191e55);
+  animation: court-spin 3.8s both;
+}
+.court-entrance__caption {
+  position: absolute;
+  top: calc(50% + clamp(75px, 15vw, 125px));
+  display: grid;
+  gap: .5rem;
+  text-align: center;
+  animation: court-caption 3.8s both;
+}
+@keyframes court-photo {
+  0% {
+    opacity: 0;
+    transform: translate(-45px, 100px) rotate(-16deg) scale(.65, .8);
+    animation-timing-function: cubic-bezier(.15,.65,.3,1);
+  }
+  38% {
+    opacity: .95;
+    transform: translate(0, -32px) rotate(calc(var(--photo-tilt) + 5deg)) scale(1.04, 1.08);
+    animation-timing-function: cubic-bezier(.5,0,.85,.5);
+  }
+  62% {
+    transform: translateY(4px) rotate(var(--photo-tilt)) scale(1.06, .94);
+    animation-timing-function: cubic-bezier(.2,.65,.3,1);
+  }
+  79% {
+    transform: translateY(-12px) rotate(calc(var(--photo-tilt) - 2deg)) scale(.99, 1.02);
+    animation-timing-function: ease-in;
+  }
+  92% { transform: translateY(2px) rotate(var(--photo-tilt)) scale(1.02, .98); }
+  100% { opacity: .85; transform: rotate(var(--photo-tilt)) scale(1); }
+}
+.court-entrance__caption span {
+  font: 500 .65rem/1.5 'Space Grotesk', sans-serif;
+  letter-spacing: .2em;
+  color: #a1f4e2;
+}
+.court-entrance__caption strong {
+  color: #f4fffc;
+  font: 600 clamp(1.5rem, 5vw, 2rem)/1.2 'Space Grotesk', sans-serif;
+}
+@keyframes court-serve {
+  0% { transform: translateX(-75vw) translateY(12px); animation-timing-function: cubic-bezier(.2,.65,.3,1); }
+  43%, 64% { transform: none; }
+  100% { transform: translateX(85vw) translateY(-20vh); animation-timing-function: cubic-bezier(.6,0,.8,.4); }
+}
+@keyframes court-spin {
+  0% { transform: rotate(-300deg); }
+  43% { transform: rotate(0); }
+  64% { transform: rotate(-12deg); }
+  100% { transform: rotate(360deg); }
+}
+@keyframes court-caption {
+  0%, 25% { opacity: 0; transform: translateY(12px); }
+  40%, 68% { opacity: 1; transform: none; }
+  82%, 100% { opacity: 0; transform: translateY(-8px); }
+}
+@keyframes court-reveal {
+  0%, 72% { clip-path: inset(0); }
+  100% { clip-path: inset(0 0 0 100%); }
+}
+@media (max-height: 560px) {
+  .court-entrance__identity { top: 7%; left: 8%; }
+  .court-entrance__caption { top: auto; bottom: 12%; }
+}
+@media (prefers-reduced-motion: reduce), print {
+  .court-entrance { display: none; animation: none; }
+}

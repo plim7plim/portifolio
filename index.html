@@ -36,7 +36,9 @@
 
     <title>Plínio Peixoto | Desenvolvedor Full Stack Júnior</title>
 
-    <link rel="stylesheet" href="style.css?v=ranking2" />
+    <link rel="stylesheet" href="style.css?v=oikawa-entry1" />
+    <link rel="stylesheet" href="entrance.css?v=1" />
+    <script src="entrance.js?v=1" defer></script>
     <link rel="stylesheet" href="spotify.css?v=vinyl2" />
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -3301,6 +3303,7 @@ QUE QUARTA TEMPORADA VIAJADA É ESSA CARAlLHO?</template>
             <iframe title="Spotify · Às vezes eu ouço jazz/piano" width="100%" height="352" allow="encrypted-media; fullscreen; picture-in-picture"></iframe>
           </div>
         </div>
+        <p id="music-public-status" role="status" hidden></p>
         <div id="music-personal" hidden>
           <div id="music-now" aria-live="polite"></div>
           <div class="music-tabs">
@@ -3346,8 +3349,8 @@ QUE QUARTA TEMPORADA VIAJADA É ESSA CARAlLHO?</template>
           <form action="/api/spotify/disconnect" method="post" id="music-logout" hidden>
             <button id="music-out" data-i18n="music.out">Desconectar Spotify</button>
           </form>
-          <p data-i18n="music.privacy">Só nesta máquina você pode conectar ou desconectar a conta. A faixa atual, o histórico e os favoritos aparecem para quem acessar esta prévia.</p>
-          <p id="music-message"/ role="status"></p>
+          <p data-i18n="music.privacy">Esta conexão vale apenas para a prévia local. Para mostrar a faixa atual, o histórico e os favoritos no site público, a integração também precisa estar configurada no servidor.</p>
+          <p id="music-message" role="status"></p>
         </div>
       </section>
 

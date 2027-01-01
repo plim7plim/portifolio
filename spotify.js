@@ -5,6 +5,13 @@ const find = selector => document.querySelector(selector);
 const settings = find("#music-settings");
 
 const message = find("#music-message");
+const publicStatus = find("#music-public-status");
+let statusKey = "";
+function showStatus(key) {
+  statusKey = key;
+  publicStatus.hidden = !key;
+  publicStatus.textContent = key ? t(key) : "";
+}
 const panel = find("#music-personal");
 const now = find("#music-now");
 const jump = find(".music-jump span");
@@ -68,6 +75,7 @@ async function sync() {
     find("#music-login").hidden = data.connected;
     find("#music-logout").hidden = !data.connected;
     if (!data.connected) {
+      showStatus("music.disconnected");
       current = null;
       jump.textContent = t("music.jump");
       now.replaceChildren();
@@ -76,7 +84,8 @@ async function sync() {
       if (data.expired) message.textContent = "Autorização expirada. Conecte novamente.";
       return;
     }
-    message.textContent = "";
+    showStatus("");
+    message.textContent = local ? t("music.localConnected") : "";
     current = data.current;
     started = Date.now();
     renderNow();
@@ -85,6 +94,7 @@ async function sync() {
       renderShelf();
     }
   } catch {
+    showStatus("music.error");
     current = undefined;
     renderNow();
     if (local) message.textContent = t("music.error");
@@ -95,7 +105,12 @@ if (local) {
   sessionStorage.removeItem("portfolio.spotify");
   sessionStorage.removeItem("portfolio.spotify.pending");
   if (new URLSearchParams(location.search).get("spotify") === "error") {
-    message.textContent = "Não foi possível conectar. Tente autorizar novamente.";
+    const reason = new URLSearchParams(location.search).get("reason");
+    message.textContent = reason === "session_expired"
+      ? "A sessão de conexão expirou. Clique em conectar para iniciar novamente."
+      : reason === "invalid_session"
+        ? "A sessão não foi reconhecida. Inicie e conclua a conexão neste mesmo navegador."
+        : "Não foi possível conectar. Tente autorizar novamente.";
     history.replaceState(null,"","/#spotify");
   }
 }
@@ -106,6 +121,7 @@ function initListening() {
     auto.textContent = t(paused ? "film.play" : "film.pause");
   };
   document.addEventListener("i18n:change", () => {
+    showStatus(statusKey);
     if (!panel.hidden) { renderNow(); renderShelf(); }
   });
   sync();
