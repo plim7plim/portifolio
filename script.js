@@ -238,20 +238,22 @@ portrait.addEventListener('click', () => {
   updatePortraitLabel();
   document.body.classList.add('oikawa-scattered');
   if (!document.querySelector('.oikawa-scatter')) {
-    const available = [1, 2, 3, 4, 5, 7, 8, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 23, 24, 26, 27, 28, 30, 31, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52];
+    const available = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 23, 24, 26, 27, 28, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52];
     const photoOrder = available.map((id) => ({ id, order: Math.random() }))
       .sort((a, b) => a.order - b.order).map(({ id }) => id);
     const sections = [...document.querySelectorAll('main > section')];
     let photoIndex = 0;
     sections.forEach((section, sectionIndex) => {
-      const pictureCount = Math.floor(available.length / sections.length)
+      const baseline = Math.floor(available.length / sections.length)
         + (sectionIndex < available.length % sections.length ? 1 : 0);
+      // Long sections also need photos throughout their height, especially on mobile.
+      const pictureCount = Math.max(baseline, Math.ceil(section.scrollHeight / 240));
       const scatter = document.createElement('div');
       scatter.className = 'oikawa-scatter';
       scatter.setAttribute('aria-hidden', 'true');
       const pictures = Array.from({ length: pictureCount }, (_, index) => {
         const image = document.createElement('img');
-        const photo = photoOrder[photoIndex++];
+        const photo = photoOrder[photoIndex++ % photoOrder.length];
         image.addEventListener('load', () => image.classList.add('photo-ready'), { once: true });
         const stillSource = 'assets/oikawa/' + photo + '.webp';
         const animatedPhoto = [41, 42, 43, 49, 50, 51, 52].includes(photo);
