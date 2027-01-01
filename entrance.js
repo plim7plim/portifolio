@@ -3,7 +3,7 @@
   if (reduced.matches || (location.hash && location.hash !== '#home')) return;
 
   const intro = document.createElement('div');
-  intro.className = 'court-entrance';
+  intro.className = 'court-entrance is-preparing';
   intro.setAttribute('aria-label', 'Abertura do portfólio — Oikawa');
   intro.innerHTML = `
     <div class="court-entrance__photos" aria-hidden="true"></div>
@@ -33,15 +33,21 @@
 
   const photos = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 23, 24, 26, 27, 28, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52];
   const collage = intro.querySelector('.court-entrance__photos');
-  const columns = matchMedia('(max-width: 600px)').matches ? 5 : 7;
+  const columns = 7;
+  const readyImages = [];
   photos.forEach((photo, index) => {
     const image = new Image();
-    image.src = `assets/oikawa/entrance/${photo}.webp`;
+    readyImages.push(new Promise(resolve => {
+      image.onload = () => { image.classList.add('is-ready'); resolve(); };
+      image.onerror = () => { image.style.visibility = 'hidden'; resolve(); };
+    }));
     image.alt = '';
+    image.loading = 'eager';
     image.decoding = 'async';
     image.style.setProperty('--photo-delay', `${(index % columns) * 85 + Math.floor(index / columns) * 30 + 80}ms`);
     image.style.setProperty('--photo-tilt', `${(index * 7 % 13) - 6}deg`);
     collage.append(image);
+    image.src = `assets/oikawa/entrance/${photo}.jpg`;
   });
 
   let timeout;
@@ -69,5 +75,13 @@
   reduced.addEventListener('change', finish);
   document.body.prepend(intro);
   // Keep the page available even if animation events are interrupted.
-  timeout = setTimeout(() => finish(true), 3600);
+  // Start the reveal after the small pictures are decoded, including on a cold visit.
+  Promise.race([
+    Promise.all(readyImages),
+    new Promise(resolve => setTimeout(resolve, 1500)),
+  ]).then(() => {
+    if (finished) return;
+    intro.classList.remove('is-preparing');
+    timeout = setTimeout(() => finish(true), 3600);
+  });
 })();

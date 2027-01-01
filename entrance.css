@@ -23,6 +23,12 @@
   grid-template-rows: repeat(7, minmax(0, 1fr));
   gap: clamp(4px, 1vw, 12px);
 }
+.court-entrance.is-preparing,
+.court-entrance.is-preparing * { animation-play-state: paused; }
+.court-entrance__photos img:not(.is-ready) {
+  visibility: hidden;
+  animation-play-state: paused;
+}
 .court-entrance__photos img {
   width: 100%;
   height: 100%;
@@ -149,17 +155,30 @@
     --photo-entry-y: 38px;
   }
   .court-entrance__photos {
-    inset: 0;
-    padding: max(8px, env(safe-area-inset-top)) 6px max(8px, env(safe-area-inset-bottom));
-    grid-template-columns: repeat(5, minmax(0, 1fr));
-    grid-template-rows: repeat(10, minmax(0, 1fr));
-    gap: 5px;
+    --square: clamp(32px, 11vw, 44px);
+    inset: auto;
+    top: 48%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: max-content;
+    height: max-content;
+    grid-template-columns: repeat(7, var(--square));
+    grid-template-rows: repeat(7, var(--square));
+    gap: 6px;
   }
   .court-entrance__photos img {
+    display: block;
+    width: var(--square);
+    height: var(--square);
+    max-width: none;
+    max-height: none;
     object-fit: contain;
     background: #124b54;
     border-width: 1px;
     border-radius: 3px;
+  }
+  .court-entrance::after {
+    background: radial-gradient(circle at center, #073b4555, transparent 65%);
   }
   .court-entrance__serve { width: clamp(90px, 26vw, 125px); }
   .court-entrance__identity { top: max(9%, calc(env(safe-area-inset-top) + 20px)); }
