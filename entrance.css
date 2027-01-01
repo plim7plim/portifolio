@@ -3,11 +3,17 @@
   inset: 0;
   z-index: 1200;
   overflow: hidden;
+  overflow: clip;
+  isolation: isolate;
+  height: 100dvh;
   display: grid;
   place-items: center;
   color: #f4fffc;
   background: #073b45;
-  animation: court-reveal 3.8s cubic-bezier(.65, 0, .25, 1) both;
+  --photo-jump: -32px;
+  --photo-entry-x: -45px;
+  --photo-entry-y: 100px;
+  animation: court-reveal 3.2s cubic-bezier(.65, 0, .25, 1) both;
 }
 .court-entrance__photos {
   position: absolute;
@@ -21,12 +27,13 @@
   width: 100%;
   height: 100%;
   min-height: 0;
+  min-width: 0;
   object-fit: cover;
   border: 3px solid #dcfff2;
   border-radius: 5px;
   box-shadow: 0 4px 12px #00191e66;
   transform-origin: center bottom;
-  animation: court-photo 1000ms var(--photo-delay) both;
+  animation: court-photo 850ms var(--photo-delay) both;
 }
 .court-entrance::after {
   content: '';
@@ -64,13 +71,13 @@
 .court-entrance__serve {
   width: clamp(100px, 24vw, 185px);
   position: relative;
-  animation: court-serve 3.8s both;
+  animation: court-serve 3.2s both;
 }
 .court-entrance__serve svg {
   display: block;
   width: 100%;
   filter: drop-shadow(0 16px 20px #00191e55);
-  animation: court-spin 3.8s both;
+  animation: court-spin 3.2s both;
 }
 .court-entrance__caption {
   position: absolute;
@@ -78,17 +85,17 @@
   display: grid;
   gap: .5rem;
   text-align: center;
-  animation: court-caption 3.8s both;
+  animation: court-caption 3.2s both;
 }
 @keyframes court-photo {
   0% {
     opacity: 0;
-    transform: translate(-45px, 100px) rotate(-16deg) scale(.65, .8);
+    transform: translate(var(--photo-entry-x), var(--photo-entry-y)) rotate(-16deg) scale(.65, .8);
     animation-timing-function: cubic-bezier(.15,.65,.3,1);
   }
   38% {
     opacity: .95;
-    transform: translate(0, -32px) rotate(calc(var(--photo-tilt) + 5deg)) scale(1.04, 1.08);
+    transform: translate(0, var(--photo-jump)) rotate(calc(var(--photo-tilt) + 5deg)) scale(1.04, 1.08);
     animation-timing-function: cubic-bezier(.5,0,.85,.5);
   }
   62% {
@@ -134,6 +141,29 @@
 @media (max-height: 560px) {
   .court-entrance__identity { top: 7%; left: 8%; }
   .court-entrance__caption { top: auto; bottom: 12%; }
+}
+@media (max-width: 600px) {
+  .court-entrance {
+    --photo-jump: -14px;
+    --photo-entry-x: -16px;
+    --photo-entry-y: 38px;
+  }
+  .court-entrance__photos {
+    inset: 0;
+    padding: max(8px, env(safe-area-inset-top)) 6px max(8px, env(safe-area-inset-bottom));
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    grid-template-rows: repeat(10, minmax(0, 1fr));
+    gap: 5px;
+  }
+  .court-entrance__photos img {
+    object-fit: contain;
+    background: #124b54;
+    border-width: 1px;
+    border-radius: 3px;
+  }
+  .court-entrance__serve { width: clamp(90px, 26vw, 125px); }
+  .court-entrance__identity { top: max(9%, calc(env(safe-area-inset-top) + 20px)); }
+  .court-entrance__caption { width: calc(100% - 32px); }
 }
 @media (prefers-reduced-motion: reduce), print {
   .court-entrance { display: none; animation: none; }

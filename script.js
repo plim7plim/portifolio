@@ -1,5 +1,5 @@
 import { initPreviewMotion } from "./preview-motion.js";
-import { initProjectGalleries } from "./project-gallery.js?v=20261215-sak";
+import { initProjectGalleries } from "./project-gallery.js?v=autoplay1";
 import { initI18n, t } from "./i18n.js?v=vinyl2";
 
 initI18n();
@@ -341,4 +341,4 @@ implementationDialog.addEventListener('close', () => implementationTrigger?.focu
 
 import("./cinema.js?v=public1");
 
-import("./spotify.js?v=vinyl2");
+import("./spotify.js?v=autoplay1");

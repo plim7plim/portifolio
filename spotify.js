@@ -61,7 +61,7 @@ function renderShelf() {
   const cards = items?.filter(item => item?.external_urls?.spotify).map(card);
   shelf.replaceChildren(...(cards?.length ? cards : [t(items ? "music.empty" : "music.error")]));
   shelf.scrollLeft = 0;
-  auto.hidden = selected !== 1 || !cards?.length;
+  auto.hidden = !cards?.length;
   auto.textContent = t(paused ? "film.play" : "film.pause");
 }
 async function sync() {
@@ -132,12 +132,13 @@ function initListening() {
       if (bar && current) bar.value = (current.progress_ms || 0) + Date.now() - started;
     },1000);
     setInterval(() => {
-      if (panel.hidden || paused || auto.hidden || document.hidden || shelf.matches(":hover,:focus-within")) return;
+      if (panel.hidden || paused || reduced.matches || auto.hidden || document.hidden ||
+          shelf.matches(":focus-within") || (matchMedia("(hover: hover)").matches && shelf.matches(":hover"))) return;
       const rect = shelf.getBoundingClientRect();
       if (rect.bottom < 0 || rect.top > innerHeight) return;
       if (shelf.scrollLeft + shelf.clientWidth >= shelf.scrollWidth - 2) shelf.scrollLeft = 0;
       else shelf.scrollBy({left:shelf.firstElementChild.offsetWidth + 16,behavior:"smooth"});
-    },3500);
+    },2800);
 }
 initListening();
 const choices = [...document.querySelectorAll(".music-choices button")];

@@ -77,8 +77,35 @@ export function initProjectGalleries(t) {
     let transitionId = 0;
     let animations = [];
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const hover = window.matchMedia("(hover: hover)");
+    let paused = reducedMotion.matches;
+    let touching = false;
+    const autoplay = document.createElement("button");
+    autoplay.type = "button";
+    autoplay.className = "gallery-arrow gallery-autoplay";
+    controls.append(autoplay);
+    function updateAutoplay() {
+      autoplay.textContent = paused ? "▶" : "Ⅱ";
+      autoplay.setAttribute("aria-label", `${t(paused ? "film.play" : "film.pause")}: ${name}`);
+    }
+    autoplay.addEventListener("click", () => {
+      paused = !paused;
+      updateAutoplay();
+    });
+    gallery.addEventListener("pointerdown", () => { touching = true; });
+    window.addEventListener("pointerup", () => { touching = false; });
+    window.addEventListener("pointercancel", () => { touching = false; });
+    setInterval(() => {
+      if (paused || reducedMotion.matches || document.hidden || touching ||
+          gallery.matches(":focus-within") || (hover.matches && gallery.matches(":hover"))) return;
+      const rect = gallery.getBoundingClientRect();
+      if (rect.bottom <= 0 || rect.top >= innerHeight || !gallery.getClientRects().length) return;
+      show(current + 1, true);
+    }, 3200);
+    updateAutoplay();
 
-    async function show(index) {
+    async function show(index, automatic = false) {
+      status.setAttribute("aria-live", automatic ? "off" : "polite");
       const direction = index < current ? -1 : 1;
       current = (index + images.length) % images.length;
       const requestId = ++transitionId;
@@ -117,7 +144,7 @@ export function initProjectGalleries(t) {
 
       outgoing.hidden = false;
       const options = {
-        duration: 380,
+        duration: 280,
         easing: "cubic-bezier(0.22, 1, 0.36, 1)",
         fill: "both",
       };
@@ -186,8 +213,12 @@ export function initProjectGalleries(t) {
       touchStart = undefined;
     });
 
-    document.addEventListener("i18n:change", () => show(current));
-    reducedMotion.addEventListener("change", () => show(current));
+    document.addEventListener("i18n:change", () => { updateAutoplay(); show(current); });
+    reducedMotion.addEventListener("change", () => {
+      paused = reducedMotion.matches;
+      updateAutoplay();
+      show(current);
+    });
     show(0);
   });
 }
